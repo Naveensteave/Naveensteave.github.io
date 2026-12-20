@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta property="og:title" content="Naveen Annadurai, Product Designer">
-<meta property="og:description" content="I design complex B2B and AI products that people actually adopt. Case studies: DeepAgent, Diagnostics Lab Workflow, HealthPlus Laboratory, Appointment Booking.">
+<meta property="og:description" content="I design complex B2B and AI products that people actually adopt. Case studies: DeepAgent, MORE Floor, Diagnostics Lab Workflow, Appointment Booking, HealthPlus Laboratory.">
 <meta property="og:image" content="https://naveensteave.github.io/assets/naveen.webp">
 <meta property="og:url" content="https://naveensteave.github.io/">
 <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
   img{max-width:100%}
   [hidden]{display:none!important}
 </style><title>Naveen Annadurai, Product Designer</title>
-<meta name="description" content="Naveen Annadurai, product designer for B2B SaaS and AI products in Coimbatore, India.">
+<meta name="description" content="Naveen Annadurai, product designer for B2B SaaS and AI products, based in India. Case studies: DeepAgent, MORE Floor, Diagnostics Lab Workflow, Appointment Booking and HealthPlus Laboratory.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap">
@@ -313,6 +313,133 @@ dialog.lb::backdrop{background:rgba(6,7,9,.86);backdrop-filter:blur(6px)}
 .case .wrap{max-width:var(--col);margin-inline:auto;padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
 .case .cs-head h1,.case .cs-head .intro{font-weight:500}
 .cs-cover,.shot button,.stats,.table-wrap,.browser,.sheet{border-radius:20px}
+
+/* ---------- shared bits that were missing ---------- */
+.eyebrow{font-family:var(--mono);font-size:var(--fs--2);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0}
+.mono{font-family:var(--mono);font-size:var(--fs--1)}
+.btn{display:inline-flex;align-items:center;gap:var(--s-1);min-height:48px;padding:0 var(--s-3);border-radius:999px;background:var(--ink);color:var(--canvas);border:1px solid var(--ink);
+  font:500 var(--fs-0)/1 var(--body);text-decoration:none;cursor:pointer;transition:transform .25s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:16px;height:16px}
+.btn.ghost,.pill-btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover,.pill-btn.ghost:hover{border-color:var(--ink)}
+.pill-btn.sm{min-height:40px;padding:0 var(--s-2);font-size:var(--fs--1)}
+.f-orange{background:#F26B1D}
+
+/* ---------- project cards: problem and result visible at a glance ---------- */
+.work-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1000px){.work-grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.work-grid.three{grid-template-columns:1fr}}
+.wcard .ctype{font-family:var(--mono);font-size:var(--fs--2);letter-spacing:.08em;text-transform:uppercase;color:var(--sel-ink);margin-top:var(--s-1)}
+.wcard h3{margin-top:calc(-1 * var(--s-1))}
+.wcard .pr{margin:0;display:grid;gap:var(--s-1)}
+.wcard .pr div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:var(--s-2);font-size:var(--fs--1);line-height:1.5}
+.wcard .pr dt{font-family:var(--mono);font-size:var(--fs--2);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+.wcard .pr dd{margin:0;color:color-mix(in srgb,var(--ink) 90%,transparent)}
+
+/* ---------- how I work ---------- */
+.habits{list-style:none;margin:var(--s-4) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-2)}
+@media (max-width:760px){.habits{grid-template-columns:1fr}}
+.habits li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:var(--s-2);padding:var(--s-3);border:1px solid var(--line);border-radius:20px;background:var(--surface)}
+.habits .hn{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--chip);color:var(--sel-ink);font:600 var(--fs--1)/1 var(--mono)}
+.habits h3{font-size:var(--fs-1);font-weight:500;letter-spacing:-.02em}
+.habits p{color:var(--muted);font-size:var(--fs--1);margin:var(--s-1) 0 var(--s-2);max-width:44ch}
+.habits a{font-size:var(--fs--1)}
+
+/* ---------- case study layout ---------- */
+.case{padding-bottom:var(--s-8)}
+.cwrap{max-width:1296px;margin-inline:auto;padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
+@media (min-width:1200px){.cwrap{display:grid;grid-template-columns:176px minmax(0,var(--col));column-gap:56px;justify-content:center}}
+.cbody{min-width:0}
+.rail{display:none}
+@media (min-width:1200px){.rail{display:block}.rail-in{position:sticky;top:120px}}
+.rail ol{list-style:none;margin:var(--s-2) 0 0;padding:0;display:grid;border-left:1px solid var(--line)}
+.rail button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:var(--s-1) var(--s-2);font-size:var(--fs--1);line-height:1.4;color:var(--muted);border-left:2px solid transparent;margin-left:-1px;transition:color .2s}
+.rail button:hover{color:var(--ink)}
+.rail button[aria-current="true"]{color:var(--ink);border-left-color:var(--sel)}
+.rail button:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
+.kind{display:inline-flex;align-items:center;gap:var(--s-1);margin:var(--s-3) 0 0;padding:var(--s-half) var(--s-2);border-radius:999px;background:var(--chip);color:var(--ink);font:500 var(--fs--1)/1.4 var(--mono)}
+.kind::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.kind.shipped{color:var(--sel-ink)}
+.kind.shipped::before{background:var(--sel)}
+.cs-head{padding-top:var(--s-2)}
+.cs-head h1{margin-top:var(--s-2)}
+.cs-meta dd{overflow-wrap:anywhere}
+
+/* in 30 seconds */
+.glance{margin-top:var(--s-6);border:1px solid var(--line);border-radius:24px;background:var(--panel);padding:clamp(24px,3vw,40px)}
+.glance-h{margin-bottom:var(--s-3)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4)}
+@media (max-width:900px){.g3{grid-template-columns:1fr;gap:var(--s-3)}}
+.g3 > div{border-top:2px solid var(--line);padding-top:var(--s-2)}
+.g3 > div.res{border-top-color:var(--sel)}
+.g3 h3{font:500 var(--fs--1)/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:var(--s-1)}
+.g3 .res h3{color:var(--sel-ink)}
+.g3 p{font-size:var(--fs-0);line-height:1.6}
+
+/* body helpers */
+.cs-body > p.reframe,.reframe{border-left:3px solid var(--sel);padding:var(--s-1) 0 var(--s-1) var(--s-3);font-size:var(--fs-1);line-height:1.4;max-width:44ch;letter-spacing:-.01em}
+.cards3,.cards4{display:grid;gap:var(--s-2)}
+.cards3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.cards4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.mini{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:var(--s-3);min-width:0}
+.mini h4,.mini-h{margin:0 0 var(--s-1);font:500 var(--fs--2)/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sel-ink)}
+.mini p{font-size:var(--fs--1);line-height:1.55;color:color-mix(in srgb,var(--ink) 88%,transparent)}
+ul.plain{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-1);font-size:var(--fs--1);line-height:1.5;color:color-mix(in srgb,var(--ink) 88%,transparent)}
+ul.plain li{position:relative;padding-left:var(--s-2)}
+ul.plain li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border:1.5px solid var(--sel);background:var(--surface)}
+.two-lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-4)}
+@media (max-width:760px){.two-lists{grid-template-columns:1fr}}
+.two-lists .small{font-size:var(--fs--1);line-height:1.6;color:color-mix(in srgb,var(--ink) 88%,transparent)}
+.note{display:block;border:1px dashed var(--line);border-radius:14px;padding:var(--s-2) var(--s-3);color:var(--muted);font-size:var(--fs--1);line-height:1.55}
+
+/* key decisions */
+.decs{display:grid;gap:var(--s-3)}
+.dec{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:var(--s-4);align-items:start;border:1px solid var(--line);border-radius:24px;background:var(--surface);padding:clamp(20px,3vw,32px)}
+.dec.noimg{grid-template-columns:1fr}
+@media (max-width:860px){.dec{grid-template-columns:1fr}}
+.dnum{font:500 var(--fs--2)/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--sel-ink)}
+.dec h3{font-size:var(--fs-2);letter-spacing:-.025em;margin-top:var(--s-1);font-weight:500}
+.dec dl{margin:var(--s-3) 0 0;display:grid;gap:var(--s-2)}
+.dec dl > div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:var(--s-2)}
+@media (max-width:560px){.dec dl > div{grid-template-columns:1fr;gap:var(--s-half)}}
+.dec dt{font:500 var(--fs--2)/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.dec dd{margin:0;font-size:var(--fs-0);line-height:1.55}
+.dimg{background:var(--chip);border-radius:20px;padding:var(--s-2);display:grid;place-items:center;overflow:hidden}
+.dimg-btn{all:unset;display:block;width:100%;cursor:zoom-in;border-radius:12px}
+.dimg-btn:focus-visible{outline:2px solid var(--sel);outline-offset:3px}
+.dimg.wide img{width:100%;height:auto;border-radius:10px}
+.dimg.phone img,.dimg.tall img{width:auto;max-width:100%;max-height:560px;margin-inline:auto;border-radius:10px}
+.dimg.phone img{filter:drop-shadow(0 16px 24px rgba(0,0,0,.28))}
+
+/* annotated screens */
+.dgroup + .dgroup{margin-top:var(--s-8)}
+.dg-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:var(--s-2) var(--s-4);margin-bottom:var(--s-3)}
+.dg-head h3{font-size:var(--fs-2);letter-spacing:-.025em;font-weight:500}
+.dg-head p{color:var(--muted);font-size:var(--fs--1);margin-top:var(--s-half);max-width:56ch}
+.devices{list-style:none;margin:0;padding:0 0 var(--s-2);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(248px,78vw);gap:var(--s-3);overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.devices > li{scroll-snap-align:start;min-width:0}
+@media (min-width:600px){.devices{grid-auto-columns:minmax(260px,300px)}}
+@media (min-width:900px){.devices{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;row-gap:var(--s-6)}}
+.dev .step{font:500 var(--fs--2)/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--sel-ink)}
+.dev h4{margin:var(--s-half) 0 var(--s-2);font-size:var(--fs-1);font-weight:500;letter-spacing:-.01em}
+.ph-btn{all:unset;display:block;width:100%;cursor:zoom-in;border-radius:36px}
+.ph-btn:focus-visible{outline:2px solid var(--sel);outline-offset:4px}
+.dev .ph{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.30))}
+.notes{list-style:none;counter-reset:n;margin:var(--s-3) 0 0;padding:0;display:grid;gap:var(--s-1);font-size:var(--fs--1);line-height:1.5;color:color-mix(in srgb,var(--ink) 86%,transparent)}
+.notes li{counter-increment:n;display:grid;grid-template-columns:20px minmax(0,1fr);gap:var(--s-1)}
+.notes li::before{content:counter(n);display:grid;place-items:center;width:20px;height:20px;margin-top:1px;border-radius:50%;background:#C2410C;color:#fff;font:600 11px/1 var(--body)}
+
+/* lightbox: boards open at natural size and scroll */
+dialog.lb.nat .lb-inner{overflow:auto}
+dialog.lb.nat .lb-inner img{width:auto;max-width:none}
+dialog.lb:not(.nat) .lb-inner img{max-height:88vh;width:auto;max-width:100%;margin-inline:auto}
+.cs-sec > .lbl h2{max-width:24ch}
+.cs-body,.cs-body > *,.dgroup,.cbody,.cs-sec{min-width:0;max-width:100%}
+.devices{max-width:100%;width:100%}
+.cs-head h1{font-size:clamp(var(--fs-5),6vw,var(--fs-7));letter-spacing:-.045em;line-height:1}
+.cs-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:700px){.cs-meta{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   .strip-track{animation:none}
@@ -350,7 +477,7 @@ dialog.lb::backdrop{background:rgba(6,7,9,.86);backdrop-filter:blur(6px)}
         <span class="quote open" aria-hidden="true">“</span>
         <h1 id="hero-h">I design complex B2B and AI products that people <span class="hl">actually adopt</span>, and the flows that keep them simple.</h1>
         <p class="intro">I'm <b>Naveen Annadurai</b>, a Product Designer with 3+ years of experience. I take B2B SaaS and AI products from research to shipped UI, and I make the demo video too.</p>
-        <p class="avail"><i aria-hidden="true"></i>Open to product design roles.</p>
+        <p class="avail"><i aria-hidden="true"></i>Open to product design roles. Based in India.</p>
         <span class="quote close" aria-hidden="true">“</span>
       </div>
     </div>
@@ -360,40 +487,22 @@ dialog.lb::backdrop{background:rgba(6,7,9,.86);backdrop-filter:blur(6px)}
     <div class="col">
       <h2 class="sr-h" id="work-h">Selected work</h2>
       <div class="work-grid">
-        <a class="wcard" href="#deepagent" data-reveal>
-          <div class="frame f-blue"><img src="assets/da-cover.webp" width="1280" height="800" alt="DeepAgent on a laptop screen"></div>
-          <h3>An AI agent studio teams could set up without engineers</h3>
-          <ul class="chips blue"><li>B2B SaaS</li><li>AI agents</li><li>Web app</li><li>Product Designer</li><li>2024 – Present</li></ul>
-          <p class="out">Setup drop-off fell 60% and template adoption grew from 1 in 5 users to 3 in 5.</p>
-        </a>
-        <a class="wcard" href="#lab-workflow" data-reveal>
-          <div class="frame f-gray"><img src="assets/lab-doctor-mockup.webp" width="1920" height="1080" alt="Tablet showing the Doctor Dashboard" style="object-position:50% 50%"></div>
-          <h3>A lab workflow where critical results reach doctors first</h3>
-          <ul class="chips blue"><li>Healthcare</li><li>Design task</li><li>Web app</li><li>Doctor and lab panels</li></ul>
-          <p class="out">Ordering, sample tracking and triage connected across two panels.</p>
-        </a>
+        <a class="wcard" href="#deepagent" data-reveal><div class="frame f-blue"><img src="assets/da-cover.webp" width="1280" height="800" alt="DeepAgent logo on a laptop screen"></div><p class="ctype">Shipped product</p><h3>DeepAgent: AI agents that non-technical teams set up on their own</h3><dl class="pr"><div><dt>Problem</dt><dd>Business teams waited about six weeks for an engineer to automate a workflow.</dd></div><div><dt>Result</dt><dd>Setup drop-off down 60%. Template use up from 1 in 5 users to 3 in 5.</dd></div></dl><ul class="chips blue"><li>B2B SaaS</li><li>AI agents</li><li>Web app</li></ul></a>
+        <a class="wcard" href="#more-floor" data-reveal><div class="frame f-orange"><img src="assets/more-cover.webp" width="1000" height="750" alt="Three screens from the MORE Floor Android app" loading="lazy"></div><p class="ctype">Design assignment</p><h3>MORE Floor: one app that tells store staff what to do first</h3><dl class="pr"><div><dt>Problem</dt><dd>Store staff juggled three apps, each with its own idea of urgent.</dd></div><div><dt>Result</dt><dd>One ranked list in a 24-screen Android design with offline mode and a supervisor view. Not yet tested with staff.</dd></div></dl><ul class="chips blue"><li>Retail operations</li><li>Android</li><li>One-handed use</li></ul></a>
       </div>
-      <div class="work-grid more" id="moreWork" hidden>
-        <a class="wcard" href="#healthplus">
-          <div class="frame f-sand"><img src="assets/web-hero.webp" width="1440" height="951" alt="HealthPlus website hero with a booking form" loading="lazy"></div>
-          <h3>A diagnostics website that turns test searches into bookings</h3>
-          <ul class="chips blue"><li>Healthcare</li><li>Website</li><li>Booking flow</li></ul>
-          <p class="out">Price, turnaround and fasting needs visible on every test card.</p>
-        </a>
-        <a class="wcard" href="#appointment">
-          <div class="frame f-mint"><img src="assets/appt-1.webp" width="1600" height="1079" alt="Phone screens for booking a doctor" loading="lazy"></div>
-          <h3>A doctor booking flow that recovers when a slot is taken</h3>
-          <ul class="chips blue"><li>Mobile app</li><li>Healthcare</li><li>Flows</li></ul>
-          <p class="out">Empty days, family profiles and held slots designed in from the start.</p>
-        </a>
+      <div class="work-grid three more" id="moreWork" hidden>
+        <a class="wcard" href="#lab-workflow" data-reveal><div class="frame f-gray"><img src="assets/lab-doctor-mockup.webp" width="1920" height="1080" alt="Tablet showing the Doctor Dashboard" loading="lazy"></div><p class="ctype">Design assignment</p><h3>Diagnostics Lab Workflow: critical results reach the right doctor first</h3><dl class="pr"><div><dt>Problem</dt><dd>A critical lab result can sit in the same list as routine ones.</dd></div><div><dt>Result</dt><dd>Two connected panels with triage by severity and waiting time, plus a shift handoff.</dd></div></dl><ul class="chips blue"><li>Healthcare</li><li>Web app</li><li>Two roles</li></ul></a>
+        <a class="wcard" href="#appointment" data-reveal><div class="frame f-mint"><img src="assets/appt-1.webp" width="1600" height="1079" alt="Phone screens for booking a doctor" loading="lazy"></div><p class="ctype">Concept project</p><h3>Appointment Booking: a doctor visit in four steps, even for family</h3><dl class="pr"><div><dt>Problem</dt><dd>Booking breaks on empty days, taken slots and bookings for someone else.</dd></div><div><dt>Result</dt><dd>A 14-screen mobile flow that recovers from each hard case.</dd></div></dl><ul class="chips blue"><li>Healthcare</li><li>Mobile</li><li>Flows</li></ul></a>
+        <a class="wcard" href="#healthplus" data-reveal><div class="frame f-sand"><img src="assets/web-hero.webp" width="1440" height="951" alt="HealthPlus website hero with a booking form" loading="lazy"></div><p class="ctype">Concept project</p><h3>HealthPlus Laboratory: a lab website that turns a test search into a booking</h3><dl class="pr"><div><dt>Problem</dt><dd>People compare lab tests on price, speed and trust across several pages.</dd></div><div><dt>Result</dt><dd>Search, price cards and a five-step booking modal on one site.</dd></div></dl><ul class="chips blue"><li>Healthcare</li><li>Website</li><li>Booking</li></ul></a>
       </div>
       <div class="more-wrap"><button type="button" class="pill-btn" id="moreBtn" aria-expanded="false" aria-controls="moreWork">Explore more work
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
     </div>
   </section>
 
   <div class="strip" aria-label="Screens from my projects">
     <div class="strip-track" id="stripTrack">
+      <figure class="f-orange"><img src="assets/more-cover.webp" width="1000" height="750" alt="MORE Floor app screens" loading="lazy"></figure>
       <figure class="f-gray"><img src="assets/da-livechat.webp" width="854" height="543" alt="DeepAgent live chat" loading="lazy"></figure>
       <figure class="f-blue"><img src="assets/da-flow.webp" width="828" height="526" alt="DeepAgent flow builder" loading="lazy"></figure>
       <figure class="f-sand"><img src="assets/web-popup.webp" width="1440" height="900" alt="HealthPlus booking modal" loading="lazy"></figure>
@@ -413,6 +522,19 @@ dialog.lb::backdrop{background:rgba(6,7,9,.86);backdrop-filter:blur(6px)}
         <li>HyperReach.AI<span>Sales outreach</span></li>
         <li>GoZen Growth<span>Email marketing</span></li>
       </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="approach" aria-labelledby="approach-h">
+    <div class="col">
+      <h2 class="sec-h" id="approach-h">How I work</h2>
+      <p class="sec-sub">Four habits that show up in every project.</p>
+      <ol class="habits">
+        <li data-reveal><span class="hn">1</span><div><h3>Rank by what it costs to wait</h3><p>In MORE Floor, one rule decides what staff do first: whatever goes wrong soonest if it waits.</p><a class="ulink" href="#more-floor">See it in MORE Floor</a></div></li>
+        <li data-reveal><span class="hn">2</span><div><h3>Make expertise optional</h3><p>DeepAgent lets marketers and sales reps build AI agents without code. Setup drop-off fell 60%.</p><a class="ulink" href="#deepagent">See it in DeepAgent</a></div></li>
+        <li data-reveal><span class="hn">3</span><div><h3>Design the bad day first</h3><p>Empty days, taken slots, dropped networks and critical results are designed up front, not patched later.</p><a class="ulink" href="#appointment">See it in Appointment Booking</a></div></li>
+        <li data-reveal><span class="hn">4</span><div><h3>Say how success is measured</h3><p>Every project ends with the numbers that would prove it worked, even when I cannot measure them yet.</p><a class="ulink" href="#lab-workflow">See it in Diagnostics Lab Workflow</a></div></li>
+      </ol>
     </div>
   </section>
 
@@ -475,7 +597,7 @@ dialog.lb::backdrop{background:rgba(6,7,9,.86);backdrop-filter:blur(6px)}
       <article class="sheet" data-reveal aria-label="Resume of Naveen Annadurai">
         <header class="sheet-head">
           <div><h3>Naveen Annadurai</h3><p>Product Designer</p></div>
-          <p class="mono">Coimbatore, Tamil Nadu, India<br>stevenaveen16@gmail.com<br>+91 86681 11247</p>
+          <p class="mono">India<br>stevenaveen16@gmail.com<br>+91 86681 11247</p>
         </header>
         <div class="sheet-sec"><h4>Summary</h4>
           <p>Product Designer with 3+ years of experience in UX/UI design for B2B SaaS and AI products. I turn complex ideas into simple, easy-to-use designs that help users and teams make better decisions. I work closely with marketing and customer support to improve user experience, reduce churn and bounce rates, and increase click-through rates. I also create marketing designs, graphics and videos to support the product.</p></div>
@@ -509,336 +631,400 @@ dialog.lb::backdrop{background:rgba(6,7,9,.86);backdrop-filter:blur(6px)}
   </div>
 </div>
 
+
 <!-- ================= CASE: DEEPAGENT ================= -->
-<article class="view case" id="deepagent" data-view="deepagent" hidden aria-labelledby="da-h">
-  <div class="wrap">
-    <a class="back" href="#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>All work</a>
-    <header class="cs-head">
-      <p class="eyebrow">B2B AI SaaS case study</p>
-      <h1 id="da-h" data-split>DeepAgent</h1>
-      <p class="intro">An AI agent studio that lets marketing, sales and support teams automate workflows and deploy AI chatbots without writing a line of code.</p>
-      <dl class="cs-meta">
-        <div><dt>Role</dt><dd>Product Designer</dd></div>
-        <div><dt>Timeline</dt><dd>8 months</dd></div>
-        <div><dt>Screens</dt><dd>100+</dd></div>
-        <div><dt>Tools</dt><dd>Figma, FigJam</dd></div>
-        <div><dt>Company</dt><dd>GoZen Technologies</dd></div>
-      </dl>
-    </header>
-    <div class="cs-cover" data-reveal><img src="assets/da-hero.webp" width="1800" height="747" alt="DeepAgent brand hero with laptop"></div>
-
-    <section class="cs-sec">
-      <div class="lbl"><p class="eyebrow">The product</p><h2>Two products under one roof</h2></div>
-      <div class="cs-body">
-        <p>DeepAgent has two distinct sides, and understanding both mattered before any design work started.</p>
-        <p><span class="pill-h">AI ChatBot</span><br>A bot builder where teams train an assistant on their own data (website URLs, files, custom Q&amp;As), style it, and embed it as a live chat or support widget. It answers repetitive questions, captures leads and hands over to a human when needed.</p>
-        <div class="shots">
-          <figure class="shot"><div class="frame-label"><span>Bots</span></div><button type="button"><img src="assets/da-bots.webp" width="828" height="484" loading="lazy" alt="Grid of a team's chatbots with creation dates and status"></button></figure>
-          <figure class="shot"><div class="frame-label"><span>Widget preview</span></div><button type="button"><img src="assets/da-widget.webp" width="827" height="484" loading="lazy" alt="Chat widget preview with a greeting and team avatars"></button></figure>
-          <figure class="shot"><div class="frame-label"><span>Live chat</span></div><button type="button"><img src="assets/da-livechat.webp" width="854" height="543" loading="lazy" alt="Live chat inbox with conversation and visitor details"></button></figure>
-          <figure class="shot"><div class="frame-label"><span>Dashboard</span></div><button type="button"><img src="assets/da-dashboard.webp" width="811" height="543" loading="lazy" alt="Dashboard with total chats, feedback, team members and a chats chart"></button></figure>
+<article class="view case" id="deepagent" data-view="deepagent" hidden aria-labelledby="deepagent-h">
+  <div class="nav-spacer" aria-hidden="true"></div>
+  <div class="cwrap">
+    <aside class="rail" aria-label="On this page"><div class="rail-in"><p class="eyebrow">On this page</p><ol><li><button type="button" data-jump="deepagent-glance">In 30 seconds</button></li><li><button type="button" data-jump="deepagent-problem">The problem</button></li><li><button type="button" data-jump="deepagent-decisions">Key decisions</button></li><li><button type="button" data-jump="deepagent-solution">The solution</button></li><li><button type="button" data-jump="deepagent-outcome">The outcome</button></li><li><button type="button" data-jump="deepagent-next">What I took from it</button></li></ol></div></aside>
+    <div class="cbody">
+      <a class="back" href="#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>All work</a>
+      <header class="cs-head">
+        <p class="kind shipped">Shipped product</p>
+        <h1 id="deepagent-h">DeepAgent</h1>
+        <p class="intro">An AI agent studio where marketing, sales and support teams build chatbots and automated workflows without writing code.</p>
+        <dl class="cs-meta"><div><dt>Role</dt><dd>Product Designer</dd></div><div><dt>Type</dt><dd>Shipped product</dd></div><div><dt>Timeline</dt><dd>8 months</dd></div><div><dt>Platform</dt><dd>Web app</dd></div><div><dt>Scope</dt><dd>100+ screens</dd></div><div><dt>Company</dt><dd>GoZen Technologies</dd></div><div><dt>Tools</dt><dd>Figma, FigJam</dd></div></dl>
+      </header>
+      <div class="cs-cover" data-reveal><img src="assets/da-hero.webp" width="1800" height="747" alt="DeepAgent logo on a laptop screen"></div>
+      <section class="glance" id="deepagent-glance" data-spy aria-labelledby="deepagent-glance-h" data-reveal>
+        <h2 class="eyebrow glance-h" id="deepagent-glance-h">In 30 seconds</h2>
+        <div class="g3">
+          <div><h3>The problem</h3><p>Business teams wanted to automate work with AI. The tools were either built for developers or too basic to help, so teams waited about six weeks for an engineer.</p></div>
+          <div><h3>What I designed</h3><p>One studio with two products: a chatbot trained on a team's own content, and a visual agent builder that starts from 200+ templates or a plain-language prompt.</p></div>
+          <div class="res"><h3>The result</h3><p>Drop-off during setup fell 60%. Template use rose from 1 in 5 users to 3 in 5. Active deployments per account grew 40%.</p></div>
         </div>
-        <p><span class="pill-h">AI Agent Studio</span><br>A visual workflow builder for automating multi-step tasks across HubSpot, Slack, WhatsApp, Google Sheets and more. With 200+ templates for marketing, sales, support and eCommerce, teams run full workflows without technical setup.</p>
-        <div class="shots">
-          <figure class="shot"><div class="frame-label"><span>Choose what to create</span></div><button type="button"><img src="assets/da-create.webp" width="828" height="484" loading="lazy" alt="Modal asking whether to create a ChatBot or an Agent Studio workflow"></button></figure>
-          <figure class="shot"><div class="frame-label"><span>Agent Studio</span></div><button type="button"><img src="assets/da-studio.webp" width="827" height="484" loading="lazy" alt="Agent Studio list of workflows with executed, engagement and leads counts"></button></figure>
-          <figure class="shot"><div class="frame-label"><span>Flow builder</span></div><button type="button"><img src="assets/da-flow.webp" width="828" height="526" loading="lazy" alt="Node-based flow builder with a condition panel"></button></figure>
-          <figure class="shot crop"><div class="frame-label"><span>Templates</span></div><button type="button"><img src="assets/da-templates.webp" width="827" height="1034" loading="lazy" alt="Template library of pre-built agents with Use Template buttons"></button></figure>
-        </div>
-        <p class="muted">The goal: give business teams the power of automation without relying on engineers to build it for them.</p>
-      </div>
-    </section>
-
-    <section class="cs-sec">
-      <div class="lbl"><p class="eyebrow">The problem</p><h2>Automation built for developers</h2></div>
-      <div class="cs-body">
-        <p>Marketers, sales reps and support teams struggle to automate their work because existing tools are either too complex (built for developers) or too limited (basic chatbots with no intelligence). They need one place to build, train and deploy AI agents visually, without code, documentation, or switching between five tools.</p>
-        <div class="stats">
-          <div><strong>73%</strong><span>of business users have never built an agent</span></div>
-          <div><strong>5+</strong><span>tools the average team juggles to automate one workflow</span></div>
-          <div><strong>6 wks</strong><span>average wait for developer help with a workflow</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="cs-sec">
-      <div class="lbl"><p class="eyebrow">Research</p><h2>Competitors and the people who sell</h2></div>
-      <div class="cs-body">
-        <p>In a 0→1 product there are no users yet, so research came from two angles. First, what people already complain about in n8n, Zapier, Tidio and Intercom, gathered from G2 and Capterra reviews, Reddit and X threads, and Trustpilot.</p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th scope="col">n8n / Zapier</th><th scope="col">Tidio / Intercom</th><th scope="col">Our opportunity</th></tr></thead>
-            <tbody><tr>
-              <td>Powerful but complex. Node-based UI overwhelms non-technical users. Steep learning curve and no built-in AI agent builder.</td>
-              <td>Good for live chat but limited automation depth. No agent flow builder. Expensive for SMBs.</td>
-              <td>One product that merges AI agent creation, live chat and automation, in an interface marketers, sales reps and support teams can use on their own.</td>
-            </tr></tbody>
-          </table>
-        </div>
-        <p>Second, stakeholder interviews. The founders and sales team had been on hundreds of sales calls, so I asked them:</p>
-        <ul class="qs">
-          <li>What do customers always struggle with?</li>
-          <li>Why do deals fall through?</li>
-          <li>What is the number one complaint after onboarding?</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="cs-sec">
-      <div class="lbl"><p class="eyebrow">Solution 1</p><h2>Train with your own data</h2></div>
-      <div class="cs-body">
-        <p>Upload docs, FAQs, SOPs or product sheets, or point the bot at a website. The agent learns from your content instead of generic internet data, and the platform handles the prompting, so nobody needs to learn prompt engineering.</p>
-        <div class="shots">
-          <figure class="shot"><div class="frame-label"><span>Train from a website URL</span></div><button type="button"><img src="assets/da-train.webp" width="832" height="522" loading="lazy" alt="Add Data screen with website URL, included and excluded links, and fetched pages"></button></figure>
-          <figure class="shot"><div class="frame-label"><span>Live chat</span></div><button type="button"><img src="assets/da-livechat.webp" width="854" height="543" loading="lazy" alt="Live chat where a human agent picks up from the bot"></button></figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="cs-sec">
-      <div class="lbl"><p class="eyebrow">Solution 2</p><h2>Launch an agent in under a minute</h2></div>
-      <div class="cs-body">
-        <p>A single workspace for every agent, grouped by use case, filterable by status and searchable in real time. Start manually, describe the workflow to AI, or pick one of 200+ templates, then review the generated flow and publish.</p>
-        <div class="shots">
-          <figure class="shot"><div class="frame-label"><span>Create with AI</span></div><button type="button"><img src="assets/da-ai-create.webp" width="811" height="516" loading="lazy" alt="Prompt screen: Hi there, what would you like to build?"></button></figure>
-          <figure class="shot"><div class="frame-label"><span>Create and publish</span></div><button type="button"><img src="assets/da-publish.webp" width="845" height="538" loading="lazy" alt="Generated Gmail workflow beside a chat with the agent"></button></figure>
-          <figure class="shot full" style="grid-column:1/-1"><div class="frame-label"><span>200+ templates</span></div><button type="button"><img src="assets/da-template-lib.webp" width="849" height="559" loading="lazy" alt="Template library filtered by marketing, sales, support and eCommerce agents"></button></figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="cs-sec">
-      <div class="lbl"><p class="eyebrow">Impact</p><h2>What changed after launch</h2></div>
-      <div class="cs-body">
-        <p>The biggest gains landed where they mattered most: users getting through setup, and more agents reaching live channels.</p>
-        <div class="stats accent">
-          <div><strong>↓ 60%</strong><span>Drop-off during agent setup. More users finish their first flow.</span></div>
-          <div><strong>3×</strong><span>Template adoption, from 1 in 5 users to 3 in 5 after the library was restructured</span></div>
-          <div><strong>↑ 40%</strong><span>Active deployments per account. More agents reach live channels.</span></div>
-          <div><strong>↓ 70%</strong><span>Support queries now solved by the chatbot</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="cs-sec">
-      <div class="lbl"><p class="eyebrow">Handoff</p><h2>A file developers can build from</h2></div>
-      <div class="cs-body">
-        <p>A fully sectioned Figma file with every screen labelled, numbered and prototype-connected, from login to live agent. A developer opens it and builds.</p>
-        <div class="shots">
-          <figure class="shot"><div class="frame-label"><span>Sections, 01 Home → Settings</span></div><button type="button"><img src="assets/da-figma-1.webp" width="858" height="698" loading="lazy" alt="Figma canvas with numbered sections for every product area"></button></figure>
-          <figure class="shot"><div class="frame-label"><span>Prototype connections</span></div><button type="button"><img src="assets/da-figma-2.webp" width="828" height="698" loading="lazy" alt="Same Figma canvas with prototype connection lines"></button></figure>
-        </div>
-        <a class="btn ghost figma-link" href="https://www.figma.com/design/4BD5EpGz1BfSKds6TIx54g/DeepAgent-UX-Case-Study?node-id=0-1" target="_blank" rel="noopener">Open the case study in Figma
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </div>
-    </section>
-
-    <a class="next" href="#lab-workflow"><span class="eyebrow">Next project</span><strong>Diagnostics Lab Workflow <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></strong></a>
+      </section>
+      <section class="cs-sec" id="deepagent-problem" data-spy aria-labelledby="deepagent-problem-h"><div class="lbl"><p class="eyebrow">Problem and context</p><h2 id="deepagent-problem-h">Automation tools were built for developers</h2></div><div class="cs-body">
+<p>Marketers, sales reps and support teams could see what AI could do for them. They could not set it up. Tools like n8n and Zapier are powerful, but their node-based screens overwhelm people who are not technical. Chat tools like Tidio and Intercom are easier, but they offer little automation depth and cost a lot for small teams.</p>
+<div class="stats" data-reveal>
+  <div><strong>73%</strong><span>of business users have never built an agent</span></div>
+  <div><strong>5+</strong><span>tools a team juggles to automate one workflow</span></div>
+  <div><strong>6 wks</strong><span>average wait for developer help with a workflow</span></div>
+</div>
+<div class="cards3">
+  <div class="mini"><h4>Who it is for</h4><p>Marketers, sales reps and support teams who need automation but cannot write code or wait for engineers.</p></div>
+  <div class="mini"><h4>The constraint</h4><p>It was a 0 to 1 product, so there were no users to interview yet. Two products had to feel like one.</p></div>
+  <div class="mini"><h4>How I researched</h4><p>I read public reviews of competing tools (G2, Capterra, Reddit, X, Trustpilot) and asked the founders and sales team what customers struggle with, why deals fall through, and the top complaint after onboarding.</p></div>
+</div>
+<div class="table-wrap"><table>
+  <thead><tr><th scope="col">n8n and Zapier</th><th scope="col">Tidio and Intercom</th><th scope="col">The opportunity</th></tr></thead>
+  <tbody><tr>
+    <td>Powerful but complex. A node-based interface overwhelms non-technical people, the learning curve is steep and there is no built-in AI agent builder.</td>
+    <td>Good for live chat, but limited automation depth, no agent flow builder and expensive for small teams.</td>
+    <td>One product that joins agent creation, live chat and automation, in an interface a marketer or sales rep can use alone.</td>
+  </tr></tbody></table></div>
+</div></section><section class="cs-sec" id="deepagent-decisions" data-spy aria-labelledby="deepagent-decisions-h"><div class="lbl"><p class="eyebrow">Key decisions</p><h2 id="deepagent-decisions-h">Four decisions that shaped the product</h2></div><div class="cs-body"><div class="decs"><article class="dec" data-reveal><div class="dtxt"><p class="dnum">Decision 1</p><h3>Two products behind one front door</h3><dl><div><dt>The call</dt><dd>Start with a single choice: create a ChatBot or an Agent Studio workflow.</dd></div><div><dt>Why</dt><dd>They do different jobs. One answers visitors, the other automates tasks. Asking first keeps each product's screens simple.</dd></div><div><dt>The cost</dt><dd>One extra step before anyone builds anything.</dd></div></dl></div><div class="dimg wide"><button type="button" class="dimg-btn" data-lb-src="assets/da-create.webp" data-lb-alt="Modal asking whether to create a ChatBot or an Agent Studio workflow" data-lb-cap="Two products behind one front door" aria-label="Open larger: Modal asking whether to create a ChatBot or an Agent Studio workflow"><img src="assets/da-create.webp" width="828" height="484" alt="Modal asking whether to create a ChatBot or an Agent Studio workflow" loading="lazy"></button></div></article><article class="dec" data-reveal><div class="dtxt"><p class="dnum">Decision 2</p><h3>Train on your own content and hide the prompt</h3><dl><div><dt>The call</dt><dd>Point the bot at a website, upload files or add Q&amp;As. The platform handles the prompting.</dd></div><div><dt>Why</dt><dd>The agent answers from the team's own content, not generic internet data, and nobody has to learn prompt engineering.</dd></div><div><dt>The cost</dt><dd>Expert users get fewer controls on the first run.</dd></div></dl></div><div class="dimg wide"><button type="button" class="dimg-btn" data-lb-src="assets/da-train.webp" data-lb-alt="Add Data screen with website URL, included and excluded links, and fetched pages" data-lb-cap="Train on your own content and hide the prompt" aria-label="Open larger: Add Data screen with website URL, included and excluded links, and fetched pages"><img src="assets/da-train.webp" width="832" height="522" alt="Add Data screen with website URL, included and excluded links, and fetched pages" loading="lazy"></button></div></article><article class="dec" data-reveal><div class="dtxt"><p class="dnum">Decision 3</p><h3>Three ways to start, with templates first</h3><dl><div><dt>The call</dt><dd>Build by hand, describe the workflow to AI, or start from 200+ templates grouped by marketing, sales, support and eCommerce.</dd></div><div><dt>Why</dt><dd>Someone who has never built an agent needs a working starting point more than a blank canvas.</dd></div><div><dt>What it changed</dt><dd>After I restructured the library, template use rose from 1 in 5 users to 3 in 5.</dd></div><div><dt>The cost</dt><dd>A big library needs steady curation.</dd></div></dl></div><div class="dimg wide"><button type="button" class="dimg-btn" data-lb-src="assets/da-template-lib.webp" data-lb-alt="Template library filtered by marketing, sales, support and eCommerce agents" data-lb-cap="Three ways to start, with templates first" aria-label="Open larger: Template library filtered by marketing, sales, support and eCommerce agents"><img src="assets/da-template-lib.webp" width="849" height="559" alt="Template library filtered by marketing, sales, support and eCommerce agents" loading="lazy"></button></div></article><article class="dec" data-reveal><div class="dtxt"><p class="dnum">Decision 4</p><h3>A file engineers can build from</h3><dl><div><dt>The call</dt><dd>A fully sectioned Figma file: every screen labelled, numbered and prototype-connected from login to a live agent.</dd></div><div><dt>Why</dt><dd>A developer should open the file and start building without asking where things are.</dd></div><div><dt>The cost</dt><dd>Time spent organising the file instead of drawing new screens.</dd></div></dl></div><div class="dimg wide"><button type="button" class="dimg-btn" data-lb-src="assets/da-figma-1.webp" data-lb-alt="Figma canvas with numbered sections for every product area" data-lb-cap="A file engineers can build from" aria-label="Open larger: Figma canvas with numbered sections for every product area"><img src="assets/da-figma-1.webp" width="858" height="698" alt="Figma canvas with numbered sections for every product area" loading="lazy"></button></div></article></div></div></section><section class="cs-sec" id="deepagent-solution" data-spy aria-labelledby="deepagent-solution-h"><div class="lbl"><p class="eyebrow">The solution</p><h2 id="deepagent-solution-h">Two products, one workspace</h2></div><div class="cs-body">
+<p><span class="pill-h">AI ChatBot</span><br>Teams train an assistant on their own data (website URLs, files, custom Q&amp;As), style it, and embed it as a live chat or support widget. It answers repeated questions, captures leads and hands over to a person when needed.</p>
+<div class="shots">
+  <figure class="shot"><div class="frame-label"><span>Bots</span></div><button type="button"><img src="assets/da-bots.webp" width="828" height="484" loading="lazy" alt="Grid of a team's chatbots with creation dates and status"></button></figure>
+  <figure class="shot"><div class="frame-label"><span>Widget preview</span></div><button type="button"><img src="assets/da-widget.webp" width="827" height="484" loading="lazy" alt="Chat widget preview with a greeting and team avatars"></button></figure>
+  <figure class="shot"><div class="frame-label"><span>Live chat</span></div><button type="button"><img src="assets/da-livechat.webp" width="854" height="543" loading="lazy" alt="Live chat inbox with conversation and visitor details"></button></figure>
+  <figure class="shot"><div class="frame-label"><span>Dashboard</span></div><button type="button"><img src="assets/da-dashboard.webp" width="811" height="543" loading="lazy" alt="Dashboard with total chats, feedback, team members and a chats chart"></button></figure>
+</div>
+<p><span class="pill-h">AI Agent Studio</span><br>A visual workflow builder for multi-step tasks across HubSpot, Slack, WhatsApp, Google Sheets and more. Teams start from one of 200+ templates, describe the workflow to AI, or build by hand, then review the flow and publish.</p>
+<div class="shots">
+  <figure class="shot"><div class="frame-label"><span>Agent Studio</span></div><button type="button"><img src="assets/da-studio.webp" width="827" height="484" loading="lazy" alt="Agent Studio list of workflows with executed, engagement and leads counts"></button></figure>
+  <figure class="shot"><div class="frame-label"><span>Flow builder</span></div><button type="button"><img src="assets/da-flow.webp" width="828" height="526" loading="lazy" alt="Node-based flow builder with a condition panel"></button></figure>
+  <figure class="shot"><div class="frame-label"><span>Create with AI</span></div><button type="button"><img src="assets/da-ai-create.webp" width="811" height="516" loading="lazy" alt="Prompt screen: Hi there, what would you like to build?"></button></figure>
+  <figure class="shot"><div class="frame-label"><span>Create and publish</span></div><button type="button"><img src="assets/da-publish.webp" width="845" height="538" loading="lazy" alt="Generated Gmail workflow beside a chat with the agent"></button></figure>
+</div>
+</div></section><section class="cs-sec" id="deepagent-outcome" data-spy aria-labelledby="deepagent-outcome-h"><div class="lbl"><p class="eyebrow">Outcome</p><h2 id="deepagent-outcome-h">What changed after launch</h2></div><div class="cs-body">
+<div class="stats accent" data-reveal>
+  <div><strong>60%</strong><span>less drop-off during agent setup, so more people finish their first flow</span></div>
+  <div><strong>3x</strong><span>template use: from 1 in 5 users to 3 in 5 after the library was restructured</span></div>
+  <div><strong>40%</strong><span>more active deployments per account, so more agents reach live channels</span></div>
+  <div><strong>70%</strong><span>fewer support queries reaching the team, handled by the chatbot</span></div>
+</div>
+<p>Around the product, the demo video I produced for DeepAgent drove 100+ demo requests in its first 30 days.</p>
+</div></section><section class="cs-sec" id="deepagent-next" data-spy aria-labelledby="deepagent-next-h"><div class="lbl"><p class="eyebrow">Reflection</p><h2 id="deepagent-next-h">What I took from it</h2></div><div class="cs-body">
+<ul class="points">
+  <li><span><b>In a 0 to 1 product, the sales team is the closest thing to a user panel.</b> Their questions about why deals fall through shaped the first version.</span></li>
+  <li><span><b>Templates did more for adoption than any new feature.</b> Restructuring the library moved template use from 1 in 5 users to 3 in 5.</span></li>
+  <li><span><b>What I would test next:</b> whether people who start from a prompt need fewer edits than people who start from a template.</span></li>
+</ul>
+<a class="btn ghost figma-link" href="https://www.figma.com/design/4BD5EpGz1BfSKds6TIx54g/DeepAgent-UX-Case-Study?node-id=0-1" target="_blank" rel="noopener">Open the case study in Figma
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+</div></section>
+      <a class="next" href="#more-floor"><span class="eyebrow">Next project</span><strong>MORE Floor <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></strong></a>
+    </div>
   </div>
 </article>
 
-<!-- ================= CASE: LAB ================= -->
-<article class="view case" id="lab-workflow" data-view="lab-workflow" hidden aria-labelledby="lab-h">
-  <div class="wrap">
-    <a class="back" href="#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>All work</a>
-    <header class="cs-head">
-      <p class="eyebrow">Hospital web app design task</p>
-      <h1 id="lab-h" data-split>Diagnostics Lab Workflow</h1>
-      <p class="intro">One loop between the doctor and the laboratory: order a test from the patient record, track the sample through the lab, and put critical results in front of a doctor first.</p>
-      <dl class="cs-meta">
-        <div><dt>Role</dt><dd>Product Designer</dd></div>
-        <div><dt>Type</dt><dd>Design task</dd></div>
-        <div><dt>Platform</dt><dd>Web, 1440</dd></div>
-        <div><dt>Panels</dt><dd>Doctor and Laboratory</dd></div>
-      </dl>
-    </header>
-    <div class="cs-cover" data-reveal><img src="assets/lab-doctor-mockup.webp" width="1920" height="1080" alt="Tablet showing the Doctor Dashboard"></div>
-
-    <section class="cs-sec">
-      <div class="lbl"><p class="eyebrow">The flow</p><h2>From order to reviewed result</h2></div>
-      <div class="cs-body">
-        <p>Lab work fails in the gaps between people: a test ordered but not collected, a sample stuck in a queue, a critical value nobody saw. The design follows a sample across both panels so each handoff has an owner and a visible state.</p>
-        <ol class="steps">
-          <li><b>Order</b><span>The doctor raises a lab request from the patient's record.</span></li>
-          <li><b>Track</b><span>The lab logs the sample and moves it through collection, processing and results.</span></li>
-          <li><b>Triage</b><span>Results are sorted by severity and waiting time, critical first.</span></li>
-          <li><b>Review</b><span>The doctor opens the flagged values against reference ranges.</span></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="cs-sec">
-      <div class="lbl"><p class="eyebrow">Doctor panel</p><h2>Start the day with what needs you</h2></div>
-      <div class="cs-body">
-        <p>The dashboard leads with today's patients, appointments, admissions and lab results, plus quick actions and a patient review queue with priority. From a patient record, clinical actions (lab request, radiology, admission, appointment) sit one click away.</p>
-        <div class="shots">
-          <figure class="shot crop"><div class="frame-label"><span>Doctor Dashboard</span><span>1440 × 1273</span></div><button type="button"><img src="assets/lab-doctor.webp" width="1440" height="1273" loading="lazy" alt="Doctor dashboard with counts, quick actions, upcoming appointments and a patient review queue"></button></figure>
-          <figure class="shot crop"><div class="frame-label"><span>Patient Details</span><span>1440 × 964</span></div><button type="button"><img src="assets/lab-patient.webp" width="1440" height="964" loading="lazy" alt="Patient details with clinical action buttons and personal information"></button></figure>
+<!-- ================= CASE: MORE FLOOR ================= -->
+<article class="view case" id="more-floor" data-view="more-floor" hidden aria-labelledby="more-floor-h">
+  <div class="nav-spacer" aria-hidden="true"></div>
+  <div class="cwrap">
+    <aside class="rail" aria-label="On this page"><div class="rail-in"><p class="eyebrow">On this page</p><ol><li><button type="button" data-jump="more-floor-glance">In 30 seconds</button></li><li><button type="button" data-jump="more-floor-problem">The problem</button></li><li><button type="button" data-jump="more-floor-decisions">Key decisions</button></li><li><button type="button" data-jump="more-floor-solution">The solution</button></li><li><button type="button" data-jump="more-floor-outcome">The outcome</button></li><li><button type="button" data-jump="more-floor-next">What I'd do next</button></li></ol></div></aside>
+    <div class="cbody">
+      <a class="back" href="#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>All work</a>
+      <header class="cs-head">
+        <p class="kind task">Design assignment</p>
+        <h1 id="more-floor-h">MORE Floor</h1>
+        <p class="intro">One Android app for supermarket staff that merges receiving, stowing and audits into a single list, and tells each person what to do first.</p>
+        <dl class="cs-meta"><div><dt>Role</dt><dd>Product Designer</dd></div><div><dt>Type</dt><dd>Design assignment for MORE Retail</dd></div><div><dt>Timeline</dt><dd>November 2026</dd></div><div><dt>Platform</dt><dd>Android, mid-range phones</dd></div><div><dt>Scope</dt><dd>24 screens, associate flow and supervisor view</dd></div><div><dt>Status</dt><dd>Concept, not tested with staff</dd></div><div><dt>Tools</dt><dd>Figma, Claude</dd></div></dl>
+      </header>
+      <div class="cs-cover" data-reveal><img src="assets/more-cover.webp" width="1000" height="750" alt="Three phone screens from the MORE Floor app on an orange background"></div>
+      <section class="glance" id="more-floor-glance" data-spy aria-labelledby="more-floor-glance-h" data-reveal>
+        <h2 class="eyebrow glance-h" id="more-floor-glance-h">In 30 seconds</h2>
+        <div class="g3">
+          <div><h3>The problem</h3><p>Store staff use three apps for receiving, stowing and audits. Each has its own alerts and its own idea of urgent, so nobody can tell what to do first. Stock sits unreceived and audits get missed.</p></div>
+          <div><h3>What I designed</h3><p>One app with a single ranked list. The top task is whichever goes wrong soonest if it waits, and it says why in plain words. Everything you tap sits under the thumb, and it keeps working offline.</p></div>
+          <div class="res"><h3>The result</h3><p>A 24-screen Android design for associates and supervisors: the full receiving flow, audit, error states, offline mode and a team view. Tap targets are 48dp or larger. It has not been tested with staff yet, and the page ends with what I would test.</p></div>
         </div>
-      </div>
-    </section>
-
-    <section class="cs-sec">
-      <div class="lbl"><p class="eyebrow">Laboratory panel</p><h2>Every sample has a state</h2></div>
-      <div class="cs-body">
-        <p>Sample Tracking shows today's samples, STAT cases, work in progress and what needs attention, with a banner for samples at risk. Triage sorts results by severity and how long they've waited, so a critical troponin never sits behind a routine panel.</p>
-        <div class="shots one">
-          <figure class="shot"><div class="frame-label"><span>Sample Tracking</span><span>1440 × 1126</span></div><button type="button"><img src="assets/lab-tracking.webp" width="1440" height="1126" loading="lazy" alt="Sample tracking table with stage, technician, priority and status"></button></figure>
-          <figure class="shot"><div class="frame-label"><span>Triage Dashboard</span><span>1440 × 1262</span></div><button type="button"><img src="assets/lab-triage.webp" width="1440" height="1262" loading="lazy" alt="Triage table with critical, high and normal severity results"></button></figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="cs-sec">
-      <div class="lbl"><p class="eyebrow">Decisions</p><h2>Severity you can read at a glance</h2></div>
-      <div class="cs-body">
-        <ul class="points">
-          <li><span><b>Severity in words and colour.</b> Critical, High, Low and Normal always carry a label, so the meaning survives colour blindness and grayscale printouts.</span></li>
-          <li><span><b>Waiting time as a column.</b> Triage shows how long each result has waited, which turns "urgent" into something a shift can act on.</span></li>
-          <li><span><b>STAT is a first-class priority.</b> It is counted at the top and tagged in every row.</span></li>
-          <li><span><b>Results against reference ranges.</b> The result page flags each value beside its range and the previous reading.</span></li>
-        </ul>
-        <div class="shots one">
-          <figure class="shot"><div class="frame-label"><span>Lab Order Result page</span><span>1440 × 1302</span></div><button type="button"><img src="assets/lab-result.webp" width="1440" height="1302" loading="lazy" alt="Test details with each value flagged critical, low or high against reference range"></button></figure>
-        </div>
-        <a class="btn ghost figma-link" href="https://www.figma.com/design/KR1gIvQfvzsNKOmytYFBga/Diagnostics-Lab-Workflow---Design-Task?node-id=0-1" target="_blank" rel="noopener">Open in Figma
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </div>
-    </section>
-
-    <a class="next" href="#healthplus"><span class="eyebrow">Next project</span><strong>HealthPlus Laboratory <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></strong></a>
+      </section>
+      <section class="cs-sec" id="more-floor-problem" data-spy aria-labelledby="more-floor-problem-h"><div class="lbl"><p class="eyebrow">Problem and context</p><h2 id="more-floor-problem-h">Three apps, three ideas of urgent</h2></div><div class="cs-body">
+<p>The brief: store employees switch between three apps during a shift. Receiving takes in deliveries, stowing puts stock on shelves, and inventory audit counts it. Each app has its own notifications and menus. When every alert looks the same, real priorities get lost, and supervisors cannot see what their team is working on.</p>
+<p class="reframe" data-reveal>My reframe: the problem is not that there are three apps. Each one has its own definition of urgent. Merging them would not fix that. One shared rule for what comes first would.</p>
+<div class="cards3">
+  <div class="mini"><h4>Who I designed for</h4><p>A store associate on the floor. Standing and walking, often carrying a crate. One hand free, a noisy store, patchy Wi-Fi.</p></div>
+  <div class="mini"><h4>How they feel</h4><p>Busy and interrupted. They do not want blame for a task they never knew was urgent. Low to medium comfort with technology.</p></div>
+  <div class="mini"><h4>Constraints from the brief</h4><p>Mid-range Android phone. Unreliable network. Users who are not very tech-savvy. Used one-handed.</p></div>
+</div>
+<div class="two-lists" data-reveal>
+  <div><h4 class="mini-h">What I looked at</h4><p class="small">Task and stock apps for patterns to borrow and mistakes to avoid: Zebra Workcloud, WorkJam, YOOBIC, HotWax and NewStore. This came from public product pages, not hands-on use. None that I found ranks all three task types by what goes wrong if they wait and explains why. The brief asked for no competitor review, so I kept it to this.</p></div>
+  <div><h4 class="mini-h">What I chose not to solve</h4>
+    <ul class="plain">
+      <li>The inside of stowing and audit beyond the shared patterns</li>
+      <li>Rostering, attendance, leave and pay</li>
+      <li>Chat between staff (supervisors can nudge only)</li>
+      <li>Local-language versions (planned, not designed)</li>
+      <li>The exact ranking weights, which need real data</li>
+    </ul></div>
+</div>
+</div></section><section class="cs-sec" id="more-floor-decisions" data-spy aria-labelledby="more-floor-decisions-h"><div class="lbl"><p class="eyebrow">Key decisions</p><h2 id="more-floor-decisions-h">Five decisions and what each one cost</h2></div><div class="cs-body"><div class="decs"><article class="dec" data-reveal><div class="dtxt"><p class="dnum">Decision 1</p><h3>One rule decides what comes first</h3><dl><div><dt>The call</dt><dd>Rank every task by what goes wrong if it waits. Show one "Do this first" task and up to three "Up next", and fold the rest away. Ties go to the nearest deadline, then the person closest to the task, then the task waiting longest.</dd></div><div><dt>Why</dt><dd>A task that risks spoiled stock or a truck held at the dock should beat one that only has a due time. High, Medium and Low labels drift until everything says High.</dd></div><div><dt>The cost</dt><dd>The exact weights need real store data. Associates cannot freely reorder, but they can tap "Not possible right now" to move on.</dd></div></dl></div><div class="dimg phone"><button type="button" class="dimg-btn" data-lb-src="assets/more-p01-home.webp" data-lb-alt="MORE Floor home screen with one Do this first card for a chilled delivery" data-lb-cap="One rule decides what comes first" aria-label="Open larger: MORE Floor home screen with one Do this first card for a chilled delivery"><img src="assets/more-p01-home.webp" width="384" height="1093" alt="MORE Floor home screen with one Do this first card for a chilled delivery" loading="lazy"></button></div></article><article class="dec" data-reveal><div class="dtxt"><p class="dnum">Decision 2</p><h3>Say why, in plain words</h3><dl><div><dt>The call</dt><dd>Every top task carries a "Why first" line, for example: "Chilled stock spoils if it stays out more than 30 min."</dd></div><div><dt>Why</dt><dd>People follow a ranking they understand. A reason also keeps the app from feeling like it is blaming them.</dd></div><div><dt>The cost</dt><dd>More text on the home card. I would test whether people still read it after a week.</dd></div></dl></div><div class="dimg phone"><button type="button" class="dimg-btn" data-lb-src="assets/more-p02-task.webp" data-lb-alt="Task details screen showing where the truck is, how long it has waited and why it comes first" data-lb-cap="Say why, in plain words" aria-label="Open larger: Task details screen showing where the truck is, how long it has waited and why it comes first"><img src="assets/more-p02-task.webp" width="384" height="784" alt="Task details screen showing where the truck is, how long it has waited and why it comes first" loading="lazy"></button></div></article><article class="dec" data-reveal><div class="dtxt"><p class="dnum">Decision 3</p><h3>Everything you tap sits under the thumb</h3><dl><div><dt>The call</dt><dd>Read-only information goes at the top. Start, Save, Confirm and Scan sit in the bottom third. Choices open as bottom sheets. I moved Pause and the plus and minus counter down after checking thumb reach on a 360 by 760 screen.</dd></div><div><dt>Why</dt><dd>Associates hold a crate, a trolley handle or a box cutter in the other hand.</dd></div><div><dt>The cost</dt><dd>Large titles push lists lower, and the top bar carries only information.</dd></div></dl></div><div class="dimg wide"><button type="button" class="dimg-btn" data-lb-src="assets/more-onehand.webp" data-lb-alt="Home and count screens with thumb-reach zones marked easy, stretch and hard to reach" data-lb-cap="Everything you tap sits under the thumb" aria-label="Open larger: Home and count screens with thumb-reach zones marked easy, stretch and hard to reach"><img src="assets/more-onehand.webp" width="1000" height="924" alt="Home and count screens with thumb-reach zones marked easy, stretch and hard to reach" loading="lazy"></button></div></article><article class="dec" data-reveal><div class="dtxt"><p class="dnum">Decision 4</p><h3>Never approve a count blindly</h3><dl><div><dt>The call</dt><dd>The count starts at the scanned number. A mismatch asks for a reason with four tap-only choices and an optional photo. Audits hide the expected number so people really count.</dd></div><div><dt>Why</dt><dd>A "receive all" button invites approving without checking. A short reason also gives the supervisor what they need.</dd></div><div><dt>The cost</dt><dd>More steps than a one-tap approve. The photo stays optional so the truck keeps moving.</dd></div></dl></div><div class="dimg phone"><button type="button" class="dimg-btn" data-lb-src="assets/more-p05-reason.webp" data-lb-alt="Bottom sheet asking why Paneer is short by 6, with four reasons to tap" data-lb-cap="Never approve a count blindly" aria-label="Open larger: Bottom sheet asking why Paneer is short by 6, with four reasons to tap"><img src="assets/more-p05-reason.webp" width="384" height="784" alt="Bottom sheet asking why Paneer is short by 6, with four reasons to tap" loading="lazy"></button></div></article><article class="dec" data-reveal><div class="dtxt"><p class="dnum">Decision 5</p><h3>Design for the bad moments</h3><dl><div><dt>The call</dt><dd>Urgent work arrives as a banner that asks, not a takeover. A wrong item prompts "Set aside and scan next". A failed send says "Saved on this phone" and retries by itself. With no signal, the app says "Keep working" in words and an icon.</dd></div><div><dt>Why</dt><dd>A shop floor has patchy Wi-Fi and constant interruptions. The app should never lose work or add panic.</dd></div><div><dt>The cost</dt><dd>Engineering has to define rules for conflicting counts when the phone reconnects.</dd></div></dl></div><div class="dimg phone"><button type="button" class="dimg-btn" data-lb-src="assets/more-p09-offline.webp" data-lb-alt="Home screen with an offline banner saying work is saved on the phone" data-lb-cap="Design for the bad moments" aria-label="Open larger: Home screen with an offline banner saying work is saved on the phone"><img src="assets/more-p09-offline.webp" width="384" height="784" alt="Home screen with an offline banner saying work is saved on the phone" loading="lazy"></button></div></article></div></div></section><section class="cs-sec" id="more-floor-solution" data-spy aria-labelledby="more-floor-solution-h"><div class="lbl"><p class="eyebrow">The solution</p><h2 id="more-floor-solution-h">From home screen to the next task</h2></div><div class="cs-body"><div class="dgroup" data-reveal><div class="dg-head"><div><h3>The core loop: receive a delivery</h3><p>From Home to a finished delivery and back to Home with the next task ready.</p></div><button type="button" class="pill-btn ghost sm" data-lb-src="assets/more-board-receive.webp" data-lb-nat="1" data-lb-alt="Full annotated board: receive a delivery, seven screens" data-lb-cap="Full annotated board: receive a delivery, seven screens">Open the full annotated board<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div><ol class="devices"><li class="dev"><p class="step">Screen 01</p><h4>Home</h4><button type="button" class="ph-btn" data-lb-src="assets/more-p01-home.webp" data-lb-alt="Home screen with a Do this first card" data-lb-cap="Home" aria-label="Open larger: Home screen with a Do this first card"><img class="ph" src="assets/more-p01-home.webp" width="384" height="1093" alt="Home screen with a Do this first card" loading="lazy"></button><ol class="notes"><li>One "Do this first" card says what, where, how long and why.</li><li>A "Your shift" line shows progress and anything waiting at the dock.</li><li>Up next stays short. The full list lives under Tasks.</li></ol></li><li class="dev"><p class="step">Screen 02</p><h4>Task details</h4><button type="button" class="ph-btn" data-lb-src="assets/more-p02-task.webp" data-lb-alt="Task details for the chilled Amul delivery" data-lb-cap="Task details" aria-label="Open larger: Task details for the chilled Amul delivery"><img class="ph" src="assets/more-p02-task.webp" width="384" height="784" alt="Task details for the chilled Amul delivery" loading="lazy"></button><ol class="notes"><li>Where the truck is, how long it has waited and how much it holds.</li><li>The item list is saved on the phone, so it works offline.</li><li>One full-width button in the thumb zone.</li></ol></li><li class="dev"><p class="step">Screen 03</p><h4>Scan items</h4><button type="button" class="ph-btn" data-lb-src="assets/more-p03-scan.webp" data-lb-alt="Camera scanning items with a confirmation toast" data-lb-cap="Scan items" aria-label="Open larger: Camera scanning items with a confirmation toast"><img class="ph" src="assets/more-p03-scan.webp" width="384" height="996" alt="Camera scanning items with a confirmation toast" loading="lazy"></button><ol class="notes"><li>The camera scans by itself and a toast confirms each item, with Undo.</li><li>A damaged barcode can be typed in the same field.</li><li>Pause keeps every scan and returns to My tasks.</li></ol></li><li class="dev"><p class="step">Screen 04</p><h4>Check count</h4><button type="button" class="ph-btn" data-lb-src="assets/more-p04-count.webp" data-lb-alt="Count screen showing expected 36 and scanned 30" data-lb-cap="Check count" aria-label="Open larger: Count screen showing expected 36 and scanned 30"><img class="ph" src="assets/more-p04-count.webp" width="384" height="784" alt="Count screen showing expected 36 and scanned 30" loading="lazy"></button><ol class="notes"><li>Expected and scanned sit side by side.</li><li>The count starts at the scanned number, so nothing is approved blindly.</li><li>Minus, plus and Save sit in the thumb zone.</li></ol></li><li class="dev"><p class="step">Screen 05</p><h4>Reason</h4><button type="button" class="ph-btn" data-lb-src="assets/more-p05-reason.webp" data-lb-alt="Bottom sheet asking why the count is short" data-lb-cap="Reason" aria-label="Open larger: Bottom sheet asking why the count is short"><img class="ph" src="assets/more-p05-reason.webp" width="384" height="784" alt="Bottom sheet asking why the count is short" loading="lazy"></button><ol class="notes"><li>A bottom sheet keeps the count visible behind it.</li><li>Four tap-only reasons and an optional photo.</li><li>"You won't be blamed" lowers the fear of reporting.</li></ol></li><li class="dev"><p class="step">Screen 06</p><h4>Review</h4><button type="button" class="ph-btn" data-lb-src="assets/more-p06-review.webp" data-lb-alt="Ready to confirm screen with three totals and one exception" data-lb-cap="Review" aria-label="Open larger: Ready to confirm screen with three totals and one exception"><img class="ph" src="assets/more-p06-review.webp" width="384" height="784" alt="Ready to confirm screen with three totals and one exception" loading="lazy"></button><ol class="notes"><li>Three numbers, then only the exceptions.</li><li>A confirmed delivery can still be corrected that day, so confirming is not scary.</li><li>"Change a count" is always one tap away.</li></ol></li><li class="dev"><p class="step">Screen 07</p><h4>Next task ready</h4><button type="button" class="ph-btn" data-lb-src="assets/more-p07-next.webp" data-lb-alt="Home screen with a stowing task ready after receiving" data-lb-cap="Next task ready" aria-label="Open larger: Home screen with a stowing task ready after receiving"><img class="ph" src="assets/more-p07-next.webp" width="384" height="1047" alt="Home screen with a stowing task ready after receiving" loading="lazy"></button><ol class="notes"><li>Receiving creates stowing work, so the next task is ready at once.</li><li>A short toast confirms without blocking.</li></ol></li></ol></div><div class="dgroup" data-reveal><div class="dg-head"><div><h3>When things go wrong</h3><p>An urgent task arrives, a wrong item is scanned, sending fails, the network drops, or the list is empty.</p></div><button type="button" class="pill-btn ghost sm" data-lb-src="assets/more-board-while.webp" data-lb-nat="1" data-lb-alt="Full annotated board: while receiving, urgent task, wrong item and send failed" data-lb-cap="Full annotated board: while receiving, urgent task, wrong item and send failed">Open the full annotated board<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div><ol class="devices"><li class="dev"><p class="step">Screen 08</p><h4>Urgent task arrives</h4><button type="button" class="ph-btn" data-lb-src="assets/more-p08-urgent.webp" data-lb-alt="Scan screen with a banner about a Britannia truck at the back door" data-lb-cap="Urgent task arrives" aria-label="Open larger: Scan screen with a banner about a Britannia truck at the back door"><img class="ph" src="assets/more-p08-urgent.webp" width="384" height="784" alt="Scan screen with a banner about a Britannia truck at the back door" loading="lazy"></button><ol class="notes"><li>Urgent work arrives as a banner that asks, not a takeover.</li><li>"Finish this first" is the default. "Handle it later" keeps every scan.</li></ol></li><li class="dev"><p class="step">Screen 15</p><h4>Wrong item scanned</h4><button type="button" class="ph-btn" data-lb-src="assets/more-p15-wrong.webp" data-lb-alt="Bottom sheet saying the scanned item is not on this delivery" data-lb-cap="Wrong item scanned" aria-label="Open larger: Bottom sheet saying the scanned item is not on this delivery"><img class="ph" src="assets/more-p15-wrong.webp" width="384" height="784" alt="Bottom sheet saying the scanned item is not on this delivery" loading="lazy"></button><ol class="notes"><li>A red toast plus a sheet naming the item, SKU and PO.</li><li>The safe default is to set it aside and scan the next item.</li></ol></li><li class="dev"><p class="step">Screen 16</p><h4>Send failed</h4><button type="button" class="ph-btn" data-lb-src="assets/more-p16-failed.webp" data-lb-alt="Home screen with a snackbar saying the delivery is saved on the phone" data-lb-cap="Send failed" aria-label="Open larger: Home screen with a snackbar saying the delivery is saved on the phone"><img class="ph" src="assets/more-p16-failed.webp" width="384" height="784" alt="Home screen with a snackbar saying the delivery is saved on the phone" loading="lazy"></button><ol class="notes"><li>"Saved on this phone" comes first, with Retry.</li><li>The app also retries by itself and work continues.</li></ol></li><li class="dev"><p class="step">Screen 09</p><h4>No network</h4><button type="button" class="ph-btn" data-lb-src="assets/more-p09-offline.webp" data-lb-alt="Home screen with an offline banner" data-lb-cap="No network" aria-label="Open larger: Home screen with an offline banner"><img class="ph" src="assets/more-p09-offline.webp" width="384" height="784" alt="Home screen with an offline banner" loading="lazy"></button><ol class="notes"><li>"Keep working": work is saved on the phone.</li><li>Offline status uses words and an icon, not colour alone.</li></ol></li><li class="dev"><p class="step">Screen 10</p><h4>All done</h4><button type="button" class="ph-btn" data-lb-src="assets/more-p10-alldone.webp" data-lb-alt="Empty state saying all tasks are done" data-lb-cap="All done" aria-label="Open larger: Empty state saying all tasks are done"><img class="ph" src="assets/more-p10-alldone.webp" width="384" height="784" alt="Empty state saying all tasks are done" loading="lazy"></button><ol class="notes"><li>An empty list celebrates progress.</li><li>New tasks arrive by themselves, so there is nothing to refresh.</li></ol></li></ol></div><div class="dgroup" data-reveal><div class="dg-head"><div><h3>Audit and damage</h3><p>A blind shelf count, and a damage picker that opens from the reason sheet.</p></div><button type="button" class="pill-btn ghost sm" data-lb-src="assets/more-board-audit.webp" data-lb-nat="1" data-lb-alt="Full annotated board: audit and damage" data-lb-cap="Full annotated board: audit and damage">Open the full annotated board<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div><ol class="devices"><li class="dev"><p class="step">Screen 19</p><h4>Audit: blind count</h4><button type="button" class="ph-btn" data-lb-src="assets/more-p19-audit.webp" data-lb-alt="Audit screen asking for a count of Aashirvaad Atta with the expected number hidden" data-lb-cap="Audit: blind count" aria-label="Open larger: Audit screen asking for a count of Aashirvaad Atta with the expected number hidden"><img class="ph" src="assets/more-p19-audit.webp" width="384" height="784" alt="Audit screen asking for a count of Aashirvaad Atta with the expected number hidden" loading="lazy"></button><ol class="notes"><li>Location first, in the biggest text.</li><li>The expected number is hidden so people really count.</li><li>The count starts empty and the button says what is missing.</li></ol></li><li class="dev"><p class="step">Screen 20</p><h4>Damaged: what is wrong</h4><button type="button" class="ph-btn" data-lb-src="assets/more-p20-damage.webp" data-lb-alt="Damage picker with six tap-only damage types" data-lb-cap="Damaged: what is wrong" aria-label="Open larger: Damage picker with six tap-only damage types"><img class="ph" src="assets/more-p20-damage.webp" width="384" height="784" alt="Damage picker with six tap-only damage types" loading="lazy"></button><ol class="notes"><li>Tap-only damage types with a thick outline on the choice.</li><li>How many are damaged, plus an optional photo.</li></ol></li></ol></div><div class="dgroup" data-reveal><div class="dg-head"><div><h3>The supervisor view</h3><p>What is at risk, and who is working on what.</p></div><button type="button" class="pill-btn ghost sm" data-lb-src="assets/more-board-supervisor.webp" data-lb-nat="1" data-lb-alt="Full annotated board: supervisor view" data-lb-cap="Full annotated board: supervisor view">Open the full annotated board<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div><ol class="devices"><li class="dev"><p class="step">Screen 11</p><h4>Supervisor: at risk</h4><button type="button" class="ph-btn" data-lb-src="assets/more-p11-risk.webp" data-lb-alt="Team screen showing two risks with suggested people to assign" data-lb-cap="Supervisor: at risk" aria-label="Open larger: Team screen showing two risks with suggested people to assign"><img class="ph" src="assets/more-p11-risk.webp" width="384" height="784" alt="Team screen showing two risks with suggested people to assign" loading="lazy"></button><ol class="notes"><li>Four numbers for the store: on time, at risk, at dock, to start.</li><li>Each risk suggests who is free and why, with one-tap Assign.</li></ol></li><li class="dev"><p class="step">Screen 12</p><h4>Supervisor: team</h4><button type="button" class="ph-btn" data-lb-src="assets/more-p12-team.webp" data-lb-alt="Team screen listing who is doing what with status words and icons" data-lb-cap="Supervisor: team" aria-label="Open larger: Team screen listing who is doing what with status words and icons"><img class="ph" src="assets/more-p12-team.webp" width="384" height="784" alt="Team screen listing who is doing what with status words and icons" loading="lazy"></button><ol class="notes"><li>Who is doing what, with status as a word and an icon.</li><li>Free people are easy to spot for reassignment.</li></ol></li></ol></div><div class="dgroup" data-reveal><div class="dg-head"><div><h3>Scan anywhere, and finished work</h3><p>The Scan tab works from any screen and links back to the priority task. Done shows finished work as receipts.</p></div><button type="button" class="pill-btn ghost sm" data-lb-src="assets/more-board-scan.webp" data-lb-nat="1" data-lb-alt="Full annotated board: scan tab" data-lb-cap="Full annotated board: scan tab">Open the full annotated board<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div><ol class="devices"><li class="dev"><p class="step">Screen 18</p><h4>Barcode matched</h4><button type="button" class="ph-btn" data-lb-src="assets/more-p18-matched.webp" data-lb-alt="Scan result showing where the product lives and how much stock there is" data-lb-cap="Barcode matched" aria-label="Open larger: Scan result showing where the product lives and how much stock there is"><img class="ph" src="assets/more-p18-matched.webp" width="384" height="784" alt="Scan result showing where the product lives and how much stock there is" loading="lazy"></button><ol class="notes"><li>Shows where the product lives and how much stock there is.</li><li>Links the scan back to your priority task.</li></ol></li><li class="dev"><p class="step">Screen 24</p><h4>Barcode not found</h4><button type="button" class="ph-btn" data-lb-src="assets/more-p24-notfound.webp" data-lb-alt="Not found message with Type the SKU as the main action" data-lb-cap="Barcode not found" aria-label="Open larger: Not found message with Type the SKU as the main action"><img class="ph" src="assets/more-p24-notfound.webp" width="384" height="784" alt="Not found message with Type the SKU as the main action" loading="lazy"></button><ol class="notes"><li>A calm message plus the barcode that was read.</li><li>"Type the SKU" first. Reporting a missing product is a quiet link.</li></ol></li><li class="dev"><p class="step">Screen 21</p><h4>Done this week</h4><button type="button" class="ph-btn" data-lb-src="assets/more-p21-done.webp" data-lb-alt="Done screen with this week day by day and finished tasks as receipts" data-lb-cap="Done this week" aria-label="Open larger: Done screen with this week day by day and finished tasks as receipts"><img class="ph" src="assets/more-p21-done.webp" width="384" height="784" alt="Done screen with this week day by day and finished tasks as receipts" loading="lazy"></button><ol class="notes"><li>This week day by day. The month button opens a calendar.</li><li>Finished work as receipts, newest first, fixable until the shift ends.</li></ol></li></ol></div></div></section><section class="cs-sec" id="more-floor-outcome" data-spy aria-labelledby="more-floor-outcome-h"><div class="lbl"><p class="eyebrow">Outcome</p><h2 id="more-floor-outcome-h">What the design delivers</h2></div><div class="cs-body">
+<p><span class="note">This is a design assignment, so it has not shipped and has no usage numbers. The measures below are how I would judge it, not results.</span></p>
+<div class="stats accent" data-reveal>
+  <div><strong>24</strong><span>screens covering associates and supervisors</span></div>
+  <div><strong>3 into 1</strong><span>apps merged into one ranked list</span></div>
+  <div><strong>48dp</strong><span>minimum tap target, the Android guideline, checked across the screens</span></div>
+</div>
+<ul class="points">
+  <li><span><b>An associate can open the app and start the right task in one tap.</b> The top card says what, where, how long and why.</span></li>
+  <li><span><b>A delivery can be finished without losing work.</b> When the network drops, work is saved on the phone and sent later.</span></li>
+  <li><span><b>A supervisor sees what is at risk and assigns a free person in one tap.</b> Four numbers sum up the store: on time, at risk, at dock, to start.</span></li>
+  <li><span><b>Status never relies on colour alone.</b> Every state has a word and an icon.</span></li>
+</ul>
+</div></section><section class="cs-sec" id="more-floor-next" data-spy aria-labelledby="more-floor-next-h"><div class="lbl"><p class="eyebrow">What I would do next</p><h2 id="more-floor-next-h">How I would test and measure it</h2></div><div class="cs-body">
+<p>Everything here is a hypothesis until it is tested with MORE associates and supervisors.</p>
+<div class="cards4">
+  <div class="mini"><h4>Validate first</h4><ul class="plain">
+    <li>Shadow two shifts in two stores, one metro and one smaller town, to see what interrupts people today</li>
+    <li>Ranking test: five associates order eight task cards, then compare with the app's order</li>
+    <li>Usability test: the "Do this first" card against a list sorted by status, measuring time to start the right task</li>
+    <li>Ergonomics test: use the screens while holding a crate, to check thumb reach and accidental taps</li></ul></div>
+  <div class="mini"><h4>Still unsure about</h4><ul class="plain">
+    <li>Is the "Why first" line read, or ignored after a week?</li>
+    <li>Do supervisors overuse "urgent"? A cap of two at a time may help</li>
+    <li>Are counts per crate or per unit?</li>
+    <li>Do staff share store phones or use their own?</li>
+    <li>Is the Scan tab used outside tasks, or can it go?</li></ul></div>
+  <div class="mini"><h4>Need from engineering and operations</h4><ul class="plain">
+    <li>Can all three systems send a deadline and a "cost of waiting" tag?</li>
+    <li>Camera scan speed on a 10,000 to 12,000 rupee phone, and support for rugged scanners</li>
+    <li>Offline storage for large deliveries and rules for conflicting counts</li>
+    <li>Native Android or an installable web app, decided after a scan-speed test</li>
+    <li>Real truck wait data to set the "Do this first" threshold</li></ul></div>
+  <div class="mini"><h4>How I would measure success</h4><ul class="plain">
+    <li>Time from truck arrival to receiving start</li>
+    <li>Share of audits done on time</li>
+    <li>Tasks reopened because of a wrong count</li>
+    <li>How often "Not possible right now" is tapped, a sign the ranking is wrong</li>
+    <li>Time from opening the app to starting a task</li></ul></div>
+</div>
+<a class="btn ghost figma-link" href="https://www.figma.com/design/NnYdjMcZSNqlI5RmxtCCkt/Product-Design-Task?node-id=36-2027" target="_blank" rel="noopener">Open the Figma file
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+</div></section>
+      <a class="next" href="#lab-workflow"><span class="eyebrow">Next project</span><strong>Diagnostics Lab Workflow <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></strong></a>
+    </div>
   </div>
 </article>
 
-<!-- ================= CASE: HEALTHPLUS ================= -->
-<article class="view case" id="healthplus" data-view="healthplus" hidden aria-labelledby="hp-h">
-  <div class="wrap">
-    <a class="back" href="#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>All work</a>
-    <header class="cs-head">
-      <p class="eyebrow">Diagnostics website</p>
-      <h1 id="hp-h" data-split>HealthPlus Laboratory</h1>
-      <p class="intro">A website for a diagnostics lab network across the GCC, built around one job: help people find the right test, see what it costs, and book it.</p>
-      <dl class="cs-meta">
-        <div><dt>Role</dt><dd>Product Designer</dd></div>
-        <div><dt>Platform</dt><dd>Web, 1440</dd></div>
-        <div><dt>Pages</dt><dd>Home, Tests, Booking</dd></div>
-        <div><dt>Market</dt><dd>GCC, priced in AED</dd></div>
-      </dl>
-    </header>
-    <div class="cs-cover" data-reveal><img src="assets/web-hero.webp" width="1440" height="951" alt="HealthPlus hero with booking form"></div>
-
-    <section class="cs-sec">
-      <div class="lbl"><p class="eyebrow">Home page</p><h2>Booking starts above the fold</h2></div>
-      <div class="cs-body">
-        <p>The hero carries the booking form itself: home collection or visit a centre, test, city, date and a preferred time slot. Trust follows right after with turnaround, accreditation, and why the lab stands out on speed, quality, system and cost. The frame below walks through the full page.</p>
-        <div class="scrolly" id="scrolly">
-          <div class="pin">
-            <div class="browser">
-              <div class="browser-bar"><i></i><i></i><i></i><span>Home Page (1440 × 8530)</span></div>
-              <div class="browser-view" id="browserView" data-lenis-prevent tabindex="0" aria-label="Scrollable HealthPlus home page design">
-                <img id="longPage" src="assets/web-home.webp" width="1200" height="7108" loading="lazy" alt="Full HealthPlus home page: hero booking form, standout reasons, why HealthPlus, health packages, accreditations, testimonials, FAQ and footer">
-              </div>
-            </div>
-            <button type="button" class="btn ghost full-page" data-lb-src="assets/web-home.webp" data-lb-cap="Home Page (1440 × 8530)">View the full home page
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-          </div>
+<!-- ================= CASE: DIAGNOSTICS LAB WORKFLOW ================= -->
+<article class="view case" id="lab-workflow" data-view="lab-workflow" hidden aria-labelledby="lab-workflow-h">
+  <div class="nav-spacer" aria-hidden="true"></div>
+  <div class="cwrap">
+    <aside class="rail" aria-label="On this page"><div class="rail-in"><p class="eyebrow">On this page</p><ol><li><button type="button" data-jump="lab-workflow-glance">In 30 seconds</button></li><li><button type="button" data-jump="lab-workflow-problem">The problem</button></li><li><button type="button" data-jump="lab-workflow-decisions">Key decisions</button></li><li><button type="button" data-jump="lab-workflow-solution">The solution</button></li><li><button type="button" data-jump="lab-workflow-outcome">The outcome</button></li><li><button type="button" data-jump="lab-workflow-next">What I'd do next</button></li></ol></div></aside>
+    <div class="cbody">
+      <a class="back" href="#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>All work</a>
+      <header class="cs-head">
+        <p class="kind task">Design assignment</p>
+        <h1 id="lab-workflow-h">Diagnostics Lab Workflow</h1>
+        <p class="intro">Two connected web panels for a hospital: one for doctors, one for the lab. Doctors order tests and review results. The lab logs samples and triages results so critical ones are seen first.</p>
+        <dl class="cs-meta"><div><dt>Role</dt><dd>Product Designer</dd></div><div><dt>Type</dt><dd>Design assignment</dd></div><div><dt>Platform</dt><dd>Web app, 1440px desktop</dd></div><div><dt>Scope</dt><dd>15+ screens in two role panels</dd></div><div><dt>Panels</dt><dd>Doctor and Laboratory</dd></div><div><dt>Tools</dt><dd>Figma</dd></div></dl>
+      </header>
+      <div class="cs-cover" data-reveal><img src="assets/lab-doctor-mockup.webp" width="1920" height="1080" alt="Tablet showing the Doctor Dashboard"></div>
+      <section class="glance" id="lab-workflow-glance" data-spy aria-labelledby="lab-workflow-glance-h" data-reveal>
+        <h2 class="eyebrow glance-h" id="lab-workflow-glance-h">In 30 seconds</h2>
+        <div class="g3">
+          <div><h3>The problem</h3><p>A test result only helps if the right doctor sees it in time. Orders, samples and results pass between two teams, and a critical value can sit in the same list as routine ones.</p></div>
+          <div><h3>What I designed</h3><p>A doctor panel with a review queue, and a lab panel that tracks every sample and triages results by severity and waiting time. Shift handoff is a designed screen, not an afterthought.</p></div>
+          <div class="res"><h3>The result</h3><p>A connected set of 15+ screens covering ordering, sample tracking, triage, result review and handoff. It is a design assignment, so there are no usage numbers. The decisions below show how I ranked what matters.</p></div>
         </div>
-      </div>
-    </section>
-
-    <section class="cs-sec">
-      <div class="lbl"><p class="eyebrow">Tests page</p><h2>Transparent prices, filters that match how people search</h2></div>
-      <div class="cs-body">
-        <p>People arrive with a symptom, a doctor's note or a test name. Filters cover all three: test type, sample type, health condition and department. Each card shows the price in AED, turnaround time and whether fasting is needed, with Book Now on every card.</p>
-        <div class="shots one">
-          <figure class="shot crop"><div class="frame-label"><span>Tests Page</span><span>1440 × 6052</span></div><button type="button"><img src="assets/web-tests.webp" width="1200" height="5043" loading="lazy" alt="Tests catalog with filter sidebar and test cards showing prices"></button>
-            <figcaption>Click to open the full page.</figcaption></figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="cs-sec">
-      <div class="lbl"><p class="eyebrow">Booking</p><h2>Five short steps in a modal</h2></div>
-      <div class="cs-body">
-        <p>Booking stays on top of the catalog so people never lose their place. A stepper shows where they are: select test, collection, patient info, schedule, review.</p>
-        <ol class="steps">
-          <li><b>Select test</b><span>Carried over from the card that was tapped.</span></li>
-          <li><b>Collection</b><span>Home collection or visit a centre, with what each includes.</span></li>
-          <li><b>Patient info</b><span>Who the test is for.</span></li>
-          <li><b>Schedule</b><span>Date and time slot.</span></li>
-          <li><b>Review</b><span>Confirm before paying.</span></li>
-        </ol>
-        <div class="shots one">
-          <figure class="shot"><div class="frame-label"><span>Test Booking Popup 1</span><span>1440 × 900</span></div><button type="button"><img src="assets/web-popup.webp" width="1440" height="900" loading="lazy" alt="Book a Lab Test modal on the collection step with home collection selected"></button></figure>
-        </div>
-        <a class="btn ghost figma-link" href="https://www.figma.com/design/uvWZiwhNinXSThjUwhcAog/HealthPlus-Laboratory?node-id=0-1" target="_blank" rel="noopener">Open in Figma
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </div>
-    </section>
-
-    <a class="next" href="#appointment"><span class="eyebrow">Next project</span><strong>Appointment Booking <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></strong></a>
+      </section>
+      <section class="cs-sec" id="lab-workflow-problem" data-spy aria-labelledby="lab-workflow-problem-h"><div class="lbl"><p class="eyebrow">Problem and context</p><h2 id="lab-workflow-problem-h">A result is only useful if it is seen in time</h2></div><div class="cs-body">
+<p>Hospital labs and clinical teams hand work to each other all day. A doctor orders a test, the lab collects and processes a sample, and a result comes back. Each handoff can fail quietly: a sample that stalls, a result nobody has opened, a critical value that waits behind routine ones.</p>
+<div class="cards3">
+  <div class="mini"><h4>Doctors need to know</h4><p>Which of my patients have results waiting, and which results are critical.</p></div>
+  <div class="mini"><h4>Lab staff need to know</h4><p>What is in progress, what is STAT, and what needs attention before it is too late.</p></div>
+  <div class="mini"><h4>Both need to know</h4><p>What happens at shift change, so nothing important is dropped.</p></div>
+</div>
+<p class="reframe" data-reveal>I framed the whole design around three questions. What is waiting on me? What is at risk? What happens at shift change?</p>
+</div></section><section class="cs-sec" id="lab-workflow-decisions" data-spy aria-labelledby="lab-workflow-decisions-h"><div class="lbl"><p class="eyebrow">Key decisions</p><h2 id="lab-workflow-decisions-h">Five decisions that put critical work first</h2></div><div class="cs-body"><div class="decs"><article class="dec" data-reveal><div class="dtxt"><p class="dnum">Decision 1</p><h3>The doctor's home is a queue, not a report</h3><dl><div><dt>The call</dt><dd>The dashboard leads with today's counts, quick actions and a patient review queue showing priority, latest result and waiting time.</dd></div><div><dt>Why</dt><dd>A doctor opening the panel needs to know who is waiting on them before anything else.</dd></div><div><dt>The cost</dt><dd>Fewer charts on the first screen. Analytics live in their own section.</dd></div></dl></div><div class="dimg wide"><button type="button" class="dimg-btn" data-lb-src="assets/lab-doctor.webp" data-lb-alt="Doctor dashboard with a patient review queue" data-lb-cap="The doctor's home is a queue, not a report" aria-label="Open larger: Doctor dashboard with a patient review queue"><img src="assets/lab-doctor.webp" width="1440" height="1273" alt="Doctor dashboard with a patient review queue" loading="lazy"></button></div></article><article class="dec" data-reveal><div class="dtxt"><p class="dnum">Decision 2</p><h3>Severity and waiting time sit side by side</h3><dl><div><dt>The call</dt><dd>Triage shows severity (Critical, High, Normal) next to how long each result has waited, and counts critical results at the top.</dd></div><div><dt>Why</dt><dd>"Urgent" becomes something a shift can act on. Severity is a word as well as a colour, so it survives colour blindness and greyscale printouts.</dd></div><div><dt>The cost</dt><dd>Labels take table width, so I kept the other columns short.</dd></div></dl></div><div class="dimg wide"><button type="button" class="dimg-btn" data-lb-src="assets/lab-triage.webp" data-lb-alt="Triage dashboard with severity, waiting time and a Review action per result" data-lb-cap="Severity and waiting time sit side by side" aria-label="Open larger: Triage dashboard with severity, waiting time and a Review action per result"><img src="assets/lab-triage.webp" width="1440" height="1262" alt="Triage dashboard with severity, waiting time and a Review action per result" loading="lazy"></button></div></article><article class="dec" data-reveal><div class="dtxt"><p class="dnum">Decision 3</p><h3>STAT is a first-class priority</h3><dl><div><dt>The call</dt><dd>STAT cases are counted at the top of Sample Tracking and tagged in every row, with a banner when a sample needs attention.</dd></div><div><dt>Why</dt><dd>The lab should never have to filter to find the samples that matter most.</dd></div><div><dt>The cost</dt><dd>One more number competing for attention in the header.</dd></div></dl></div><div class="dimg wide"><button type="button" class="dimg-btn" data-lb-src="assets/lab-tracking.webp" data-lb-alt="Sample tracking with STAT cases counted at the top" data-lb-cap="STAT is a first-class priority" aria-label="Open larger: Sample tracking with STAT cases counted at the top"><img src="assets/lab-tracking.webp" width="1440" height="1126" alt="Sample tracking with STAT cases counted at the top" loading="lazy"></button></div></article><article class="dec" data-reveal><div class="dtxt"><p class="dnum">Decision 4</p><h3>Results next to their reference ranges</h3><dl><div><dt>The call</dt><dd>The result page flags each value as critical, low or high beside its reference range.</dd></div><div><dt>Why</dt><dd>The doctor sees what is abnormal without comparing numbers by eye.</dd></div><div><dt>The cost</dt><dd>A denser table than a plain results list.</dd></div></dl></div><div class="dimg wide"><button type="button" class="dimg-btn" data-lb-src="assets/lab-result.webp" data-lb-alt="Test details with each value flagged against its reference range" data-lb-cap="Results next to their reference ranges" aria-label="Open larger: Test details with each value flagged against its reference range"><img src="assets/lab-result.webp" width="1440" height="1302" alt="Test details with each value flagged against its reference range" loading="lazy"></button></div></article><article class="dec" data-reveal><div class="dtxt"><p class="dnum">Decision 5</p><h3>Handoff is a designed screen</h3><dl><div><dt>The call</dt><dd>A shift handoff view groups work into pending review, deliberately deferred and actioned this shift. A red banner warns when critical results still need briefing before sign-off.</dd></div><div><dt>Why</dt><dd>Shift changes are where things get dropped. A deferred item must carry a documented reason.</dd></div><div><dt>The cost</dt><dd>One more step at the end of a shift.</dd></div></dl></div><div class="dimg wide"><button type="button" class="dimg-btn" data-lb-src="assets/lab-handoff.webp" data-lb-alt="Shift handoff with pending review, deliberately deferred and actioned sections" data-lb-cap="Handoff is a designed screen" aria-label="Open larger: Shift handoff with pending review, deliberately deferred and actioned sections"><img src="assets/lab-handoff.webp" width="1440" height="1054" alt="Shift handoff with pending review, deliberately deferred and actioned sections" loading="lazy"></button></div></article></div></div></section><section class="cs-sec" id="lab-workflow-solution" data-spy aria-labelledby="lab-workflow-solution-h"><div class="lbl"><p class="eyebrow">The solution</p><h2 id="lab-workflow-solution-h">Two panels, one workflow</h2></div><div class="cs-body">
+<p><span class="pill-h">Doctor panel</span><br>Starts from the patient. A dashboard of today's counts, quick actions and a review queue. From a patient record, clinical actions such as a lab request, radiology request or admission sit one click away.</p>
+<div class="shots">
+  <figure class="shot crop"><div class="frame-label"><span>Doctor dashboard</span></div><button type="button"><img src="assets/lab-doctor.webp" width="1440" height="1273" loading="lazy" alt="Doctor dashboard with counts, quick actions, upcoming appointments and a patient review queue"></button></figure>
+  <figure class="shot crop"><div class="frame-label"><span>Patient details</span></div><button type="button"><img src="assets/lab-patient.webp" width="1440" height="964" loading="lazy" alt="Patient details with clinical action buttons and personal information"></button></figure>
+</div>
+<p><span class="pill-h">Laboratory panel</span><br>Starts from the sample. Sample intake by barcode, tracking by stage and technician, triage by severity, and a handoff view for the next shift.</p>
+<div class="shots">
+  <figure class="shot crop"><div class="frame-label"><span>Sample intake</span></div><button type="button"><img src="assets/lab-addsample.webp" width="1440" height="1186" loading="lazy" alt="New sample form with a barcode scan field and patient and sample details"></button></figure>
+  <figure class="shot crop"><div class="frame-label"><span>Sample tracking</span></div><button type="button"><img src="assets/lab-tracking.webp" width="1440" height="1126" loading="lazy" alt="Sample tracking table with stage, technician, priority and status"></button></figure>
+</div>
+</div></section><section class="cs-sec" id="lab-workflow-outcome" data-spy aria-labelledby="lab-workflow-outcome-h"><div class="lbl"><p class="eyebrow">Outcome</p><h2 id="lab-workflow-outcome-h">What the design delivers</h2></div><div class="cs-body">
+<p><span class="note">This is a design assignment, so it has not shipped and has no usage numbers. The measures below are how I would judge it, not results.</span></p>
+<div class="stats accent" data-reveal>
+  <div><strong>15+</strong><span>screens across two role panels</span></div>
+  <div><strong>2</strong><span>panels sharing one component library</span></div>
+  <div><strong>3</strong><span>questions every screen answers: waiting, at risk, handoff</span></div>
+</div>
+<ul class="points">
+  <li><span><b>A doctor can see who is waiting on them</b> and open the critical result first.</span></li>
+  <li><span><b>A lab technician can find every STAT sample</b> without filtering.</span></li>
+  <li><span><b>The next shift is briefed in one screen,</b> with anything critical flagged before sign-off.</span></li>
+</ul>
+</div></section><section class="cs-sec" id="lab-workflow-next" data-spy aria-labelledby="lab-workflow-next-h"><div class="lbl"><p class="eyebrow">What I would do next</p><h2 id="lab-workflow-next-h">How I would test and measure it</h2></div><div class="cs-body">
+<div class="cards4">
+  <div class="mini"><h4>Test with real users</h4><ul class="plain">
+    <li>Ask a doctor and a lab technician to find the critical result in the triage table with realistic volume</li>
+    <li>Watch a mock shift change using the handoff screen</li></ul></div>
+  <div class="mini"><h4>Measure</h4><ul class="plain">
+    <li>Time from a critical result to a doctor reviewing it</li>
+    <li>Samples that sit in one stage longer than expected</li>
+    <li>Items missed at handoff</li></ul></div>
+  <div class="mini"><h4>Open questions</h4><ul class="plain">
+    <li>How many critical results arrive per shift, and is one banner enough?</li>
+    <li>Who owns a result nobody reviews before sign-off?</li></ul></div>
+</div>
+<a class="btn ghost figma-link" href="https://www.figma.com/design/KR1gIvQfvzsNKOmytYFBga/Diagnostics-Lab-Workflow---Design-Task?node-id=0-1" target="_blank" rel="noopener">Open in Figma
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+</div></section>
+      <a class="next" href="#appointment"><span class="eyebrow">Next project</span><strong>Appointment Booking <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></strong></a>
+    </div>
   </div>
 </article>
 
-<!-- ================= CASE: APPOINTMENT ================= -->
-<article class="view case" id="appointment" data-view="appointment" hidden aria-labelledby="ap-h">
-  <div class="wrap">
-    <a class="back" href="#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>All work</a>
-    <header class="cs-head">
-      <p class="eyebrow">Healthcare mobile app</p>
-      <h1 id="ap-h" data-split>Appointment Booking</h1>
-      <p class="intro">Booking a doctor for yourself or a family member in four steps, with the unhappy paths designed as carefully as the happy one.</p>
-      <dl class="cs-meta">
-        <div><dt>Role</dt><dd>Product Designer</dd></div>
-        <div><dt>Platform</dt><dd>iOS, mobile</dd></div>
-        <div><dt>Steps</dt><dd>4</dd></div>
-        <div><dt>Screens</dt><dd>14</dd></div>
-      </dl>
-    </header>
-    <div class="cs-cover" data-reveal><img src="assets/appt-1.webp" width="1600" height="1079" alt="Phone screens for choosing a doctor and slot"></div>
-
-    <section class="cs-sec">
-      <div class="lbl"><p class="eyebrow">Step 1</p><h2>Choose a doctor and a slot</h2></div>
-      <div class="cs-body">
-        <p>Pick a specialty, compare doctors with fee and next availability, choose in-person or video, then a date and time. The date strip shows how many slots each day has. When a day has none, the empty state jumps straight to the next available slot instead of leaving people to tap through the week.</p>
-      </div>
-    </section>
-
-    <section class="cs-sec">
-      <div class="lbl"><p class="eyebrow">Step 2</p><h2>Who is this for?</h2></div>
-      <div class="cs-body">
-        <p>Most bookings are for a parent or child. Family profiles sit in one list with relationship and age, and a new member can be added inline. Date of birth is validated in place, so a mistyped year is caught before the doctor sees it.</p>
-        <div class="shots one">
-          <figure class="shot"><div class="frame-label"><span>Step 2: Patient Selection</span><span>1562 × 1028</span></div><button type="button"><img src="assets/appt-2.webp" width="1600" height="1079" loading="lazy" alt="Phone screens for choosing a family member and adding a new one"></button></figure>
+<!-- ================= CASE: APPOINTMENT BOOKING ================= -->
+<article class="view case" id="appointment" data-view="appointment" hidden aria-labelledby="appointment-h">
+  <div class="nav-spacer" aria-hidden="true"></div>
+  <div class="cwrap">
+    <aside class="rail" aria-label="On this page"><div class="rail-in"><p class="eyebrow">On this page</p><ol><li><button type="button" data-jump="appointment-glance">In 30 seconds</button></li><li><button type="button" data-jump="appointment-problem">The problem</button></li><li><button type="button" data-jump="appointment-decisions">Key decisions</button></li><li><button type="button" data-jump="appointment-solution">The solution</button></li><li><button type="button" data-jump="appointment-outcome">The outcome</button></li><li><button type="button" data-jump="appointment-next">What I'd do next</button></li></ol></div></aside>
+    <div class="cbody">
+      <a class="back" href="#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>All work</a>
+      <header class="cs-head">
+        <p class="kind task">Concept project</p>
+        <h1 id="appointment-h">Appointment Booking</h1>
+        <p class="intro">A four-step mobile flow for booking a doctor for yourself or a family member, designed around the moments where booking apps usually fail.</p>
+        <dl class="cs-meta"><div><dt>Role</dt><dd>Product Designer</dd></div><div><dt>Type</dt><dd>Concept project</dd></div><div><dt>Platform</dt><dd>Mobile app</dd></div><div><dt>Scope</dt><dd>14 screens in 4 steps</dd></div><div><dt>Focus</dt><dd>Edge cases and family booking</dd></div><div><dt>Tools</dt><dd>Figma</dd></div></dl>
+      </header>
+      <div class="cs-cover" data-reveal><img src="assets/appt-1.webp" width="1600" height="1079" alt="Three phone screens for choosing a specialty, doctor, date and time"></div>
+      <section class="glance" id="appointment-glance" data-spy aria-labelledby="appointment-glance-h" data-reveal>
+        <h2 class="eyebrow glance-h" id="appointment-glance-h">In 30 seconds</h2>
+        <div class="g3">
+          <div><h3>The problem</h3><p>Booking a doctor is simple until it is not. The day has no slots, someone books your time first, or you are booking for your mother and the app assumes it is for you.</p></div>
+          <div><h3>What I designed</h3><p>A four-step flow with a date strip that shows slot counts, family profiles, health details shared with one doctor only, and a review step that holds the slot and recovers if it is lost.</p></div>
+          <div class="res"><h3>The result</h3><p>14 screens covering the happy path and the hard cases: an empty day, a taken slot, a new family member and a held booking. It is a concept, so there is no usage data.</p></div>
         </div>
-      </div>
-    </section>
-
-    <section class="cs-sec">
-      <div class="lbl"><p class="eyebrow">Step 3</p><h2>Health details, shared with consent</h2></div>
-      <div class="cs-body">
-        <p>Reason for visit, known conditions, current medications and recent reports, prefilled from the family profile where possible. A clear toggle decides whether the details are shared with this doctor only.</p>
-        <div class="shots one">
-          <figure class="shot"><div class="frame-label"><span>Step 3: Health details</span><span>2550 × 1028</span></div><button type="button"><img src="assets/appt-3.webp" width="2400" height="1011" loading="lazy" alt="Five phone screens for reason, conditions, medications and reports"></button></figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="cs-sec">
-      <div class="lbl"><p class="eyebrow">Step 4</p><h2>Review, pay, and recover</h2></div>
-      <div class="cs-body">
-        <p>The review screen holds the slot with a visible timer while the person checks the doctor, time, patient and bill. If the slot is taken in the meantime, the app says so plainly and offers the nearest open times in one tap.</p>
-        <div class="shots one">
-          <figure class="shot"><div class="frame-label"><span>Step 4: Review &amp; confirm</span><span>1562 × 1028</span></div><button type="button"><img src="assets/appt-4.webp" width="1600" height="1079" loading="lazy" alt="Review and confirm screens with bill details and a slot-taken recovery dialog"></button></figure>
-        </div>
-        <a class="btn ghost figma-link" href="https://www.figma.com/design/AWShjez7RWqfrgfWfDe835/Appointment-Booking?node-id=14-2" target="_blank" rel="noopener">Open in Figma
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </div>
-    </section>
-
-    <a class="next" href="#deepagent"><span class="eyebrow">Next project</span><strong>DeepAgent <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></strong></a>
+      </section>
+      <section class="cs-sec" id="appointment-problem" data-spy aria-labelledby="appointment-problem-h"><div class="lbl"><p class="eyebrow">Problem and context</p><h2 id="appointment-problem-h">Booking fails at the edges</h2></div><div class="cs-body">
+<p>Most booking flows are designed for the happy path. The hard cases decide whether someone finishes: a day with no slots, a slot taken while they are paying, and booking for someone else. I designed the four steps around those cases.</p>
+<div class="cards3">
+  <div class="mini"><h4>Step 1</h4><p>Choose a doctor and a slot, even when the day is empty.</p></div>
+  <div class="mini"><h4>Step 2</h4><p>Say who the appointment is for, including family.</p></div>
+  <div class="mini"><h4>Step 3 and 4</h4><p>Share health details with consent, then review, pay and recover if the slot is gone.</p></div>
+</div>
+</div></section><section class="cs-sec" id="appointment-decisions" data-spy aria-labelledby="appointment-decisions-h"><div class="lbl"><p class="eyebrow">Key decisions</p><h2 id="appointment-decisions-h">Four decisions for the hard cases</h2></div><div class="cs-body"><div class="decs"><article class="dec" data-reveal><div class="dtxt"><p class="dnum">Decision 1</p><h3>Show how many slots each day has</h3><dl><div><dt>The call</dt><dd>The date strip shows the number of slots per day. On an empty day the screen says so, and offers to jump to the next day with slots or to see other doctors on that date.</dd></div><div><dt>Why</dt><dd>It stops people tapping through the week to find a free day.</dd></div><div><dt>The cost</dt><dd>A busier date strip than a plain calendar.</dd></div></dl></div><div class="dimg wide"><button type="button" class="dimg-btn" data-lb-src="assets/appt-1.webp" data-lb-alt="Doctor, date and time screens including an empty day" data-lb-cap="Show how many slots each day has" aria-label="Open larger: Doctor, date and time screens including an empty day"><img src="assets/appt-1.webp" width="1600" height="1079" alt="Doctor, date and time screens including an empty day" loading="lazy"></button></div></article><article class="dec" data-reveal><div class="dtxt"><p class="dnum">Decision 2</p><h3>Booking for someone else is a first-class step</h3><dl><div><dt>The call</dt><dd>A "Who is this appointment for?" step lists family profiles with relationship and age. A new member is added inline, and the date of birth is checked in place.</dd></div><div><dt>Why</dt><dd>Many bookings are for a parent or a child. The app should not assume the patient is the account holder.</dd></div><div><dt>The cost</dt><dd>One extra step for people who always book for themselves, softened by a remembered default.</dd></div></dl></div><div class="dimg wide"><button type="button" class="dimg-btn" data-lb-src="assets/appt-2.webp" data-lb-alt="Choosing a family member and adding a new one" data-lb-cap="Booking for someone else is a first-class step" aria-label="Open larger: Choosing a family member and adding a new one"><img src="assets/appt-2.webp" width="1600" height="1079" alt="Choosing a family member and adding a new one" loading="lazy"></button></div></article><article class="dec" data-reveal><div class="dtxt"><p class="dnum">Decision 3</p><h3>Health details shared with one doctor only</h3><dl><div><dt>The call</dt><dd>Reason for visit, conditions, medications and reports, with a clear line that the details are shared with this doctor only.</dd></div><div><dt>Why</dt><dd>People hesitate to share health data. Saying who sees it, in the same place they enter it, builds trust.</dd></div><div><dt>The cost</dt><dd>More fields than a bare booking. Each is optional except the reason.</dd></div></dl></div><div class="dimg wide"><button type="button" class="dimg-btn" data-lb-src="assets/appt-3.webp" data-lb-alt="Five screens collecting health details" data-lb-cap="Health details shared with one doctor only" aria-label="Open larger: Five screens collecting health details"><img src="assets/appt-3.webp" width="2400" height="1011" alt="Five screens collecting health details" loading="lazy"></button></div></article><article class="dec" data-reveal><div class="dtxt"><p class="dnum">Decision 4</p><h3>Hold the slot and recover when it is lost</h3><dl><div><dt>The call</dt><dd>The review step shows that the slot is held and itemises the bill. If someone books it first, a dialog says so and offers the nearest times in one tap.</dd></div><div><dt>Why</dt><dd>Losing a slot at the payment step is the most frustrating moment in booking.</dd></div><div><dt>The cost</dt><dd>A held slot needs a timer on the server, which I would confirm with engineering.</dd></div></dl></div><div class="dimg wide"><button type="button" class="dimg-btn" data-lb-src="assets/appt-4.webp" data-lb-alt="Review and confirm, with a slot-taken recovery dialog" data-lb-cap="Hold the slot and recover when it is lost" aria-label="Open larger: Review and confirm, with a slot-taken recovery dialog"><img src="assets/appt-4.webp" width="1600" height="1079" alt="Review and confirm, with a slot-taken recovery dialog" loading="lazy"></button></div></article></div></div></section><section class="cs-sec" id="appointment-solution" data-spy aria-labelledby="appointment-solution-h"><div class="lbl"><p class="eyebrow">The solution</p><h2 id="appointment-solution-h">All four steps</h2></div><div class="cs-body">
+<div class="shots one">
+  <figure class="shot"><div class="frame-label"><span>Step 1: Choose a doctor and slot</span></div><button type="button"><img src="assets/appt-1.webp" width="1600" height="1079" loading="lazy" alt="Phone screens for choosing a specialty, doctor, date and time"></button></figure>
+  <figure class="shot"><div class="frame-label"><span>Step 2: Who is this for?</span></div><button type="button"><img src="assets/appt-2.webp" width="1600" height="1079" loading="lazy" alt="Phone screens for choosing a family member and adding a new one"></button></figure>
+  <figure class="shot"><div class="frame-label"><span>Step 3: Health details</span></div><button type="button"><img src="assets/appt-3.webp" width="2400" height="1011" loading="lazy" alt="Five phone screens for reason, conditions, medications and reports"></button></figure>
+  <figure class="shot"><div class="frame-label"><span>Step 4: Review and confirm</span></div><button type="button"><img src="assets/appt-4.webp" width="1600" height="1079" loading="lazy" alt="Review and confirm screens with bill details and a slot-taken recovery dialog"></button></figure>
+</div>
+</div></section><section class="cs-sec" id="appointment-outcome" data-spy aria-labelledby="appointment-outcome-h"><div class="lbl"><p class="eyebrow">Outcome</p><h2 id="appointment-outcome-h">What the design delivers</h2></div><div class="cs-body">
+<p><span class="note">This is a concept project, so it has not shipped and has no usage numbers. The measures below are how I would judge it, not results.</span></p>
+<div class="stats accent" data-reveal>
+  <div><strong>14</strong><span>screens in four steps</span></div>
+  <div><strong>4</strong><span>hard cases designed in: empty day, taken slot, new family member, held booking</span></div>
+</div>
+<ul class="points">
+  <li><span><b>An empty day no longer ends the booking.</b> The screen offers the next day with slots and other doctors on the same date.</span></li>
+  <li><span><b>Booking for family is a normal path.</b> Profiles show relationship and age, and a new member can be added without leaving the flow.</span></li>
+  <li><span><b>Losing a slot is recoverable.</b> The review step names what happened and offers the nearest times in one tap.</span></li>
+</ul>
+</div></section><section class="cs-sec" id="appointment-next" data-spy aria-labelledby="appointment-next-h"><div class="lbl"><p class="eyebrow">What I would do next</p><h2 id="appointment-next-h">How I would test and measure it</h2></div><div class="cs-body">
+<div class="cards3">
+  <div class="mini"><h4>Test</h4><ul class="plain">
+    <li>Five people booking for a parent, from search to payment</li>
+    <li>What people do on an empty day with and without the jump suggestion</li></ul></div>
+  <div class="mini"><h4>Measure</h4><ul class="plain">
+    <li>Booking completion rate</li>
+    <li>Share of empty-day sessions that still end in a booking</li>
+    <li>Share of taken-slot sessions that recover</li></ul></div>
+  <div class="mini"><h4>Design next</h4><ul class="plain">
+    <li>Reschedule and cancel</li>
+    <li>Reminders before the visit</li></ul></div>
+</div>
+<a class="btn ghost figma-link" href="https://www.figma.com/design/AWShjez7RWqfrgfWfDe835/Appointment-Booking?node-id=14-2" target="_blank" rel="noopener">Open in Figma
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+</div></section>
+      <a class="next" href="#healthplus"><span class="eyebrow">Next project</span><strong>HealthPlus Laboratory <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></strong></a>
+    </div>
   </div>
 </article>
+
+<!-- ================= CASE: HEALTHPLUS LABORATORY ================= -->
+<article class="view case" id="healthplus" data-view="healthplus" hidden aria-labelledby="healthplus-h">
+  <div class="nav-spacer" aria-hidden="true"></div>
+  <div class="cwrap">
+    <aside class="rail" aria-label="On this page"><div class="rail-in"><p class="eyebrow">On this page</p><ol><li><button type="button" data-jump="healthplus-glance">In 30 seconds</button></li><li><button type="button" data-jump="healthplus-problem">The problem</button></li><li><button type="button" data-jump="healthplus-decisions">Key decisions</button></li><li><button type="button" data-jump="healthplus-solution">The solution</button></li><li><button type="button" data-jump="healthplus-outcome">The outcome</button></li><li><button type="button" data-jump="healthplus-next">What I'd do next</button></li></ol></div></aside>
+    <div class="cbody">
+      <a class="back" href="#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>All work</a>
+      <header class="cs-head">
+        <p class="kind task">Concept project</p>
+        <h1 id="healthplus-h">HealthPlus Laboratory</h1>
+        <p class="intro">A website for a diagnostics lab network in the GCC. People find a test, see its price and preparation, and book a home collection or a centre visit.</p>
+        <dl class="cs-meta"><div><dt>Role</dt><dd>Product Designer</dd></div><div><dt>Type</dt><dd>Concept project</dd></div><div><dt>Platform</dt><dd>Website, 1440px desktop</dd></div><div><dt>Market</dt><dd>GCC, prices in AED</dd></div><div><dt>Scope</dt><dd>Home, Tests and a five-step booking modal</dd></div><div><dt>Tools</dt><dd>Figma</dd></div></dl>
+      </header>
+      <div class="cs-cover" data-reveal><img src="assets/web-hero.webp" width="1440" height="951" alt="HealthPlus website hero with a Book a Lab Test form"></div>
+      <section class="glance" id="healthplus-glance" data-spy aria-labelledby="healthplus-glance-h" data-reveal>
+        <h2 class="eyebrow glance-h" id="healthplus-glance-h">In 30 seconds</h2>
+        <div class="g3">
+          <div><h3>The problem</h3><p>Before booking a lab test, people want three answers: does this lab offer my test, what does it cost, and how do I prepare. Many lab sites make them hunt for each one.</p></div>
+          <div><h3>What I designed</h3><p>A home page with the booking form in the first screen, a searchable test catalogue with price, turnaround and fasting notes on every card, and a five-step booking modal that keeps the catalogue in view.</p></div>
+          <div class="res"><h3>The result</h3><p>Three connected parts: home, tests and booking. It is a concept, so there are no live numbers. Success would be booking completion and the share of searches that end in a booked test.</p></div>
+        </div>
+      </section>
+      <section class="cs-sec" id="healthplus-problem" data-spy aria-labelledby="healthplus-problem-h"><div class="lbl"><p class="eyebrow">Problem and context</p><h2 id="healthplus-problem-h">People decide on price, speed and trust</h2></div><div class="cs-body">
+<p>Patients and families book lab tests for a health check or on a doctor's note. They compare labs on price, how fast the report arrives and whether the lab is accredited. They also want to know if they must fast, and whether the sample can be collected at home.</p>
+<div class="cards3">
+  <div class="mini"><h4>Who it is for</h4><p>Patients and families booking a test, often for the first time.</p></div>
+  <div class="mini"><h4>What they ask</h4><p>Is my test here? What does it cost? How do I prepare? Can you come to me?</p></div>
+  <div class="mini"><h4>What builds trust</h4><p>Accreditation, verified pathologists, clear pricing and real reviews, close to the booking action.</p></div>
+</div>
+</div></section><section class="cs-sec" id="healthplus-decisions" data-spy aria-labelledby="healthplus-decisions-h"><div class="lbl"><p class="eyebrow">Key decisions</p><h2 id="healthplus-decisions-h">Four decisions that shorten the path to a booking</h2></div><div class="cs-body"><div class="decs"><article class="dec" data-reveal><div class="dtxt"><p class="dnum">Decision 1</p><h3>Book from the first screen</h3><dl><div><dt>The call</dt><dd>The booking form sits in the hero: collection type, name, number, test, city, date and a preferred time slot.</dd></div><div><dt>Why</dt><dd>Someone who arrives ready to book should not have to scroll. Home collection or visit a centre is the first choice they make.</dd></div><div><dt>The cost</dt><dd>A dense hero, so I kept the form to the minimum fields.</dd></div></dl></div><div class="dimg wide"><button type="button" class="dimg-btn" data-lb-src="assets/web-hero.webp" data-lb-alt="Hero with a Book a Lab Test form" data-lb-cap="Book from the first screen" aria-label="Open larger: Hero with a Book a Lab Test form"><img src="assets/web-hero.webp" width="1440" height="951" alt="Hero with a Book a Lab Test form" loading="lazy"></button></div></article><article class="dec" data-reveal><div class="dtxt"><p class="dnum">Decision 2</p><h3>Price, turnaround and fasting on every card</h3><dl><div><dt>The call</dt><dd>Each test card shows the price in AED, how long the report takes and whether fasting is needed, with Book Now on the card.</dd></div><div><dt>Why</dt><dd>Those are the three questions people ask before booking. Answering them on the card avoids opening each test.</dd></div><div><dt>The cost</dt><dd>Cards are denser than a plain list.</dd></div></dl></div><div class="dimg wide"><button type="button" class="dimg-btn" data-lb-src="assets/web-cards.webp" data-lb-alt="Test cards with price, turnaround and fasting notes" data-lb-cap="Price, turnaround and fasting on every card" aria-label="Open larger: Test cards with price, turnaround and fasting notes"><img src="assets/web-cards.webp" width="890" height="990" alt="Test cards with price, turnaround and fasting notes" loading="lazy"></button></div></article><article class="dec" data-reveal><div class="dtxt"><p class="dnum">Decision 3</p><h3>Filters that match how people search</h3><dl><div><dt>The call</dt><dd>Filters cover test type, sample type, health condition and department, alongside a search box.</dd></div><div><dt>Why</dt><dd>Some people arrive with a symptom, some with a doctor's note and some with a test name. Each needs a way in.</dd></div><div><dt>The cost</dt><dd>A long filter column, which I would collapse on phones.</dd></div></dl></div><div class="dimg tall"><button type="button" class="dimg-btn" data-lb-src="assets/web-filters.webp" data-lb-alt="Tests page search bar and filter sidebar" data-lb-cap="Filters that match how people search" aria-label="Open larger: Tests page search bar and filter sidebar"><img src="assets/web-filters.webp" width="600" height="900" alt="Tests page search bar and filter sidebar" loading="lazy"></button></div></article><article class="dec" data-reveal><div class="dtxt"><p class="dnum">Decision 4</p><h3>Booking in a modal, over the catalogue</h3><dl><div><dt>The call</dt><dd>A five-step modal with a stepper: select test, collection, patient info, schedule and review.</dd></div><div><dt>Why</dt><dd>People never lose their place in the catalogue, and each step asks one thing.</dd></div><div><dt>The cost</dt><dd>Modals are harder on small screens, so a full-screen sheet is the next thing to design for phones.</dd></div></dl></div><div class="dimg wide"><button type="button" class="dimg-btn" data-lb-src="assets/web-popup.webp" data-lb-alt="Book a Lab Test modal on the collection step" data-lb-cap="Booking in a modal, over the catalogue" aria-label="Open larger: Book a Lab Test modal on the collection step"><img src="assets/web-popup.webp" width="1440" height="900" alt="Book a Lab Test modal on the collection step" loading="lazy"></button></div></article></div></div></section><section class="cs-sec" id="healthplus-solution" data-spy aria-labelledby="healthplus-solution-h"><div class="lbl"><p class="eyebrow">The solution</p><h2 id="healthplus-solution-h">Home, tests and booking</h2></div><div class="cs-body">
+<p><span class="pill-h">Home page</span><br>The booking form sits in the first screen, followed by trust signals and the reasons to choose the lab. On a desktop, scroll the page to move through the full design.</p>
+<div class="scrolly" id="scrolly">
+  <div class="pin">
+    <div class="browser">
+      <div class="browser-bar"><i></i><i></i><i></i><span>Home Page (1440 × 8530)</span></div>
+      <div class="browser-view" id="browserView" data-lenis-prevent tabindex="0" aria-label="Scrollable HealthPlus home page design">
+        <img id="longPage" src="assets/web-home.webp" width="1200" height="7108" loading="lazy" alt="Full HealthPlus home page: hero booking form, standout reasons, why HealthPlus, health packages, accreditations, testimonials, FAQ and footer">
+      </div>
+    </div>
+    <button type="button" class="pill-btn ghost full-page" data-lb-src="assets/web-home.webp" data-lb-nat="0" data-lb-alt="Full HealthPlus home page design" data-lb-cap="Home Page (1440 × 8530)">View the full home page
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+  </div>
+</div>
+<p><span class="pill-h">Tests page</span><br>Search, filters and test cards with price, turnaround and fasting notes. Select the image to open the full page.</p>
+<div class="shots one">
+  <figure class="shot crop"><div class="frame-label"><span>Tests page</span></div><button type="button"><img src="assets/web-tests.webp" width="1200" height="5043" loading="lazy" alt="Tests catalogue with filter sidebar and test cards showing prices"></button></figure>
+</div>
+<p><span class="pill-h">Booking modal</span><br>Five short steps: select test, collection, patient info, schedule and review.</p>
+<div class="shots one">
+  <figure class="shot"><div class="frame-label"><span>Booking modal, collection step</span></div><button type="button"><img src="assets/web-popup.webp" width="1440" height="900" loading="lazy" alt="Book a Lab Test modal on the collection step with home collection selected"></button></figure>
+</div>
+</div></section><section class="cs-sec" id="healthplus-outcome" data-spy aria-labelledby="healthplus-outcome-h"><div class="lbl"><p class="eyebrow">Outcome</p><h2 id="healthplus-outcome-h">What the design delivers</h2></div><div class="cs-body">
+<p><span class="note">This is a concept project, so it has not shipped and has no usage numbers. The measures below are how I would judge it, not results.</span></p>
+<div class="stats accent" data-reveal>
+  <div><strong>3</strong><span>connected parts: home, tests and booking</span></div>
+  <div><strong>5</strong><span>steps in the booking modal</span></div>
+  <div><strong>3</strong><span>answers on every test card: price, turnaround and fasting</span></div>
+</div>
+<ul class="points">
+  <li><span><b>Someone ready to book can start in the first screen.</b> Home collection or centre visit is the first choice.</span></li>
+  <li><span><b>Someone comparing tests can decide from the card.</b> They do not need to open each test.</span></li>
+  <li><span><b>Booking never loses their place.</b> The catalogue stays visible behind the modal.</span></li>
+</ul>
+</div></section><section class="cs-sec" id="healthplus-next" data-spy aria-labelledby="healthplus-next-h"><div class="lbl"><p class="eyebrow">What I would do next</p><h2 id="healthplus-next-h">How I would test and measure it</h2></div><div class="cs-body">
+<div class="cards3">
+  <div class="mini"><h4>Test</h4><ul class="plain">
+    <li>Five people finding a test and booking it, on desktop and phone</li>
+    <li>Whether the hero form or the test cards start more bookings</li></ul></div>
+  <div class="mini"><h4>Measure</h4><ul class="plain">
+    <li>Booking completion rate</li>
+    <li>Share of searches that end in a booked test</li>
+    <li>Time from landing to a confirmed slot</li></ul></div>
+  <div class="mini"><h4>Design next</h4><ul class="plain">
+    <li>A full-screen booking sheet for phones</li>
+    <li>Report download after the visit</li></ul></div>
+</div>
+<a class="btn ghost figma-link" href="https://www.figma.com/design/uvWZiwhNinXSThjUwhcAog/HealthPlus-Laboratory?node-id=0-1" target="_blank" rel="noopener">Open in Figma
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+</div></section>
+      <a class="next" href="#deepagent"><span class="eyebrow">Next project</span><strong>DeepAgent <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></strong></a>
+    </div>
+  </div>
+</article>
+
 </main>
 
 <footer class="foot" id="contact" aria-labelledby="contact-h">
@@ -857,7 +1043,7 @@ dialog.lb::backdrop{background:rgba(6,7,9,.86);backdrop-filter:blur(6px)}
         <li><a class="ulink" href="https://wa.me/918668111247" target="_blank" rel="noopener">WhatsApp</a></li>
       </ul>
     </div>
-    <div class="foot-bottom"><span>© 2026 Naveen Annadurai</span><span id="clock">Coimbatore</span><a class="ulink" href="#resume">Resume</a></div>
+    <div class="foot-bottom"><span>© 2026 Naveen Annadurai</span><span id="clock">India</span><a class="ulink" href="#resume">Resume</a></div>
   </div>
 </footer>
 
@@ -879,7 +1065,7 @@ dialog.lb::backdrop{background:rgba(6,7,9,.86);backdrop-filter:blur(6px)}
   const root = document.documentElement;
   let motionOn = !reduce;
   const motion = () => hasGsap && motionOn;
-  const CASES = ['deepagent', 'lab-workflow', 'healthplus', 'appointment'];
+  const CASES = ['deepagent', 'more-floor', 'lab-workflow', 'appointment', 'healthplus'];
 
   /* ---------- theme (dark first) ---------- */
   try { const t = localStorage.getItem('na3-theme'); if (t === 'light' || t === 'dark') root.dataset.theme = t; } catch (_) {}
@@ -918,7 +1104,7 @@ dialog.lb::backdrop{background:rgba(6,7,9,.86);backdrop-filter:blur(6px)}
 
   /* ---------- clock ---------- */
   const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' });
-  const tick = () => { document.getElementById('clock').textContent = `Coimbatore ${fmt.format(new Date())}`; };
+  const tick = () => { document.getElementById('clock').textContent = `India ${fmt.format(new Date())} IST`; };
   tick(); setInterval(tick, 15000);
 
   /* ---------- strip: duplicate for a seamless loop ---------- */
@@ -970,9 +1156,20 @@ dialog.lb::backdrop{background:rgba(6,7,9,.86);backdrop-filter:blur(6px)}
   const setNav = id => navLinks.forEach(a => a.dataset.nav === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   const toTop = document.getElementById('toTop');
   let current = null;
+  function railSpy() {
+    const v = document.querySelector('.view.case:not([hidden])'); if (!v) return;
+    const secs = [...v.querySelectorAll('[data-spy]')]; if (!secs.length) return;
+    const mid = innerHeight * .35; let cur = secs[0];
+    secs.forEach(s => { if (s.getBoundingClientRect().top < mid) cur = s; });
+    v.querySelectorAll('.rail button').forEach(b => b.dataset.jump === cur.id ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.rail button[data-jump]'); if (!b) return;
+    const t = document.getElementById(b.dataset.jump); if (t) scrollToEl(t, false);
+  });
   function onScroll() {
     toTop.classList.toggle('show', window.scrollY > 600);
-    if (current !== 'home') return;
+    if (current !== 'home') { railSpy(); return; }
     const mid = innerHeight * .4;
     const foot = document.getElementById('contact').getBoundingClientRect().top < innerHeight * .85;
     let id = 'home';
@@ -987,7 +1184,8 @@ dialog.lb::backdrop{background:rgba(6,7,9,.86);backdrop-filter:blur(6px)}
   /* ---------- router ---------- */
   const views = [...document.querySelectorAll('.view')];
   const NAMES = { home: 'Naveen Annadurai, Product Designer', resume: 'Resume of Naveen Annadurai', deepagent: 'DeepAgent by Naveen Annadurai',
-    'lab-workflow': 'Diagnostics Lab Workflow by Naveen Annadurai', healthplus: 'HealthPlus Laboratory by Naveen Annadurai', appointment: 'Appointment Booking by Naveen Annadurai' };
+    'more-floor': 'MORE Floor by Naveen Annadurai', 'lab-workflow': 'Diagnostics Lab Workflow by Naveen Annadurai',
+    appointment: 'Appointment Booking by Naveen Annadurai', healthplus: 'HealthPlus Laboratory by Naveen Annadurai' };
   function show(name, first) {
     if (current === name) return false;
     views.forEach(v => { v.hidden = v.dataset.view !== name; });
@@ -996,6 +1194,7 @@ dialog.lb::backdrop{background:rgba(6,7,9,.86);backdrop-filter:blur(6px)}
     document.title = NAMES[name]; current = name;
     if (name !== 'home') setNav(CASES.includes(name) ? 'work' : 'about');
     choreograph(v);
+    requestAnimationFrame(railSpy);
     return true;
   }
   function route(first) {
@@ -1024,8 +1223,8 @@ dialog.lb::backdrop{background:rgba(6,7,9,.86);backdrop-filter:blur(6px)}
   document.addEventListener('click', e => {
     const b = e.target.closest('.shot button, [data-lb-src]');
     if (!b || typeof lb.showModal !== 'function') return;
-    if (b.dataset.lbSrc) { lbImg.src = b.dataset.lbSrc; lbImg.alt = document.getElementById('longPage').alt; lbCap.textContent = b.dataset.lbCap || ''; }
-    else { const img = b.querySelector('img'); lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt;
+    if (b.dataset.lbSrc) { lbImg.src = b.dataset.lbSrc; lbImg.alt = b.dataset.lbAlt || ''; lbCap.textContent = b.dataset.lbCap || ''; lb.classList.toggle('nat', b.dataset.lbNat === '1'); }
+    else { const img = b.querySelector('img'); lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt; lb.classList.remove('nat');
       const lab = b.closest('.shot').querySelector('.frame-label span'); lbCap.textContent = lab ? lab.textContent : ''; }
     lb.showModal(); lenis && lenis.stop(); lb.querySelector('.lb-inner').scrollTop = 0;
   });
