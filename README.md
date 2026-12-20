@@ -71,5 +71,5 @@ Both Netlify and GitHub Pages support your own domain (for example `naveen.desig
 ## Version 4 notes
 
 - Home: two featured cards (.work-grid), Explore more work reveals #moreWork (three cards), #approach holds the four How I work habits.
-- Five case studies share one template: #deepagent, #more-floor, #lab-workflow, #appointment, #healthplus. Each has a sticky rail (.rail, desktop only), an In 30 seconds block (.glance), Key decisions cards (.dec), annotated screens (.devices), an outcome and a what-I-would-do-next section.
+- Five case studies share one template: #deepagent, #store-floor, #lab-workflow, #appointment, #healthplus. Each has a sticky rail (.rail, desktop only), an In 30 seconds block (.glance), Key decisions cards (.dec), annotated screens (.devices), an outcome and a what-I-would-do-next section.
 - Only DeepAgent has real metrics. Every other project says what it delivers and how it would be measured. Keep it that way unless you have real numbers.
