@@ -435,6 +435,17 @@ dialog.lb.nat .lb-inner{overflow:auto}
 dialog.lb.nat .lb-inner img{width:auto;max-width:none}
 dialog.lb:not(.nat) .lb-inner img{max-height:88vh;width:auto;max-width:100%;margin-inline:auto}
 .cs-sec > .lbl h2{max-width:24ch}
+/* demo video */
+.film{position:relative;border-radius:20px;overflow:hidden;outline:1px solid var(--line);background:#05070d;aspect-ratio:16/9}
+.film video{display:block;width:100%;height:100%}
+.film-play{position:absolute;left:50%;bottom:clamp(56px,14%,104px);transform:translateX(-50%);display:inline-flex;align-items:center;gap:var(--s-1);min-height:48px;padding:0 var(--s-3);border:0;border-radius:999px;
+  background:#fff;color:#0b0d12;font:500 var(--fs-0)/1 var(--body);white-space:nowrap;cursor:pointer}
+.film-play svg{width:20px;height:20px}
+.film-play span{font-family:var(--mono);font-size:var(--fs--1);color:#565b66}
+.film-play:hover{background:#e6ebff}
+.film-play:focus-visible{outline:3px solid var(--sel);outline-offset:3px}
+@media (max-width:600px){.film-play{bottom:12px;min-height:44px;padding:0 var(--s-2);font-size:var(--fs--1)}}
+.film-play[hidden]{display:none}
 .cs-body,.cs-body > *,.dgroup,.cbody,.cs-sec{min-width:0;max-width:100%}
 .devices{max-width:100%;width:100%}
 .cs-head h1{font-size:clamp(var(--fs-5),6vw,var(--fs-7));letter-spacing:-.045em;line-height:1}
@@ -636,7 +647,7 @@ dialog.lb:not(.nat) .lb-inner img{max-height:88vh;width:auto;max-width:100%;marg
 <article class="view case" id="deepagent" data-view="deepagent" hidden aria-labelledby="deepagent-h">
   <div class="nav-spacer" aria-hidden="true"></div>
   <div class="cwrap">
-    <aside class="rail" aria-label="On this page"><div class="rail-in"><p class="eyebrow">On this page</p><ol><li><button type="button" data-jump="deepagent-glance">In 30 seconds</button></li><li><button type="button" data-jump="deepagent-problem">The problem</button></li><li><button type="button" data-jump="deepagent-decisions">Key decisions</button></li><li><button type="button" data-jump="deepagent-solution">The solution</button></li><li><button type="button" data-jump="deepagent-outcome">The outcome</button></li><li><button type="button" data-jump="deepagent-next">What I took from it</button></li></ol></div></aside>
+    <aside class="rail" aria-label="On this page"><div class="rail-in"><p class="eyebrow">On this page</p><ol><li><button type="button" data-jump="deepagent-glance">In 30 seconds</button></li><li><button type="button" data-jump="deepagent-film">Demo video</button></li><li><button type="button" data-jump="deepagent-problem">The problem</button></li><li><button type="button" data-jump="deepagent-decisions">Key decisions</button></li><li><button type="button" data-jump="deepagent-solution">The solution</button></li><li><button type="button" data-jump="deepagent-outcome">The outcome</button></li><li><button type="button" data-jump="deepagent-next">What I took from it</button></li></ol></div></aside>
     <div class="cbody">
       <a class="back" href="#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>All work</a>
       <header class="cs-head">
@@ -654,6 +665,14 @@ dialog.lb:not(.nat) .lb-inner img{max-height:88vh;width:auto;max-width:100%;marg
           <div class="res"><h3>The result</h3><p>Drop-off during setup fell 60%. Template use rose from 1 in 5 users to 3 in 5. Active deployments per account grew 40%.</p></div>
         </div>
       </section>
+      <section class="cs-sec" id="deepagent-film" data-spy aria-labelledby="deepagent-film-h"><div class="lbl"><p class="eyebrow">Demo video</p><h2 id="deepagent-film-h">I made the launch video too</h2></div><div class="cs-body">
+<p>I created the DeepAgent launch video from end to end, from the first concept to the final cut. It shows a plain-language prompt turning into a working agent.</p>
+<div class="film" data-reveal>
+  <video id="daFilm" src="assets/deepagent-demo.mp4" poster="assets/deepagent-demo-poster.webp" width="1280" height="720" controls playsinline preload="none" aria-label="DeepAgent launch video, 1 minute 12 seconds"></video>
+  <button type="button" class="film-play" aria-label="Play the DeepAgent launch video, 1 minute 12 seconds, with sound"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Play video<span>1:12</span></button>
+</div>
+<p>It drove 100+ demo requests in its first 30 days. <a class="ulink" href="https://www.linkedin.com/posts/naveen-productdesigner_uxdesign-productlaunch-aiagent-activity-7338395808582594560-MTtv" target="_blank" rel="noopener">See the launch post on LinkedIn</a></p>
+</div></section>
       <section class="cs-sec" id="deepagent-problem" data-spy aria-labelledby="deepagent-problem-h"><div class="lbl"><p class="eyebrow">Problem and context</p><h2 id="deepagent-problem-h">Automation tools were built for developers</h2></div><div class="cs-body">
 <p>Marketers, sales reps and support teams could see what AI could do for them. They could not set it up. Tools like n8n and Zapier are powerful, but their node-based screens overwhelm people who are not technical. Chat tools like Tidio and Intercom are easier, but they offer little automation depth and cost a lot for small teams.</p>
 <div class="stats" data-reveal>
@@ -695,7 +714,6 @@ dialog.lb:not(.nat) .lb-inner img{max-height:88vh;width:auto;max-width:100%;marg
   <div><strong>40%</strong><span>more active deployments per account, so more agents reach live channels</span></div>
   <div><strong>70%</strong><span>fewer support queries reaching the team, handled by the chatbot</span></div>
 </div>
-<p>Around the product, the demo video I produced for DeepAgent drove 100+ demo requests in its first 30 days.</p>
 </div></section><section class="cs-sec" id="deepagent-next" data-spy aria-labelledby="deepagent-next-h"><div class="lbl"><p class="eyebrow">Reflection</p><h2 id="deepagent-next-h">What I took from it</h2></div><div class="cs-body">
 <ul class="points">
   <li><span><b>In a 0 to 1 product, the sales team is the closest thing to a user panel.</b> Their questions about why deals fall through shaped the first version.</span></li>
@@ -1217,6 +1235,14 @@ dialog.lb:not(.nat) .lb-inner img{max-height:88vh;width:auto;max-width:100%;marg
     if (a.getAttribute('href') === location.hash) { e.preventDefault(); route(false); }
   });
   route(true); onScroll();
+
+  /* ---------- demo video: big play button, and stop when leaving the page ---------- */
+  const film = document.getElementById('daFilm'), filmBtn = document.querySelector('.film-play');
+  film.controls = false;
+  filmBtn.addEventListener('click', () => { film.controls = true; film.focus({ preventScroll: true }); film.play().catch(() => {}); });
+  film.addEventListener('play', () => { film.controls = true; filmBtn.hidden = true; });
+  film.addEventListener('ended', () => { film.controls = false; film.load(); filmBtn.hidden = false; });
+  addEventListener('hashchange', () => { if (current !== 'deepagent') film.pause(); });
 
   /* ---------- lightbox ---------- */
   const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
