@@ -132,10 +132,15 @@ p{margin:0}
 /* ---------- screens strip ---------- */
 .strip{margin-top:var(--s-12);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .strip-track{display:flex;gap:var(--s-2);width:max-content;animation:strip 60s linear infinite}
-.strip:hover .strip-track,.paused .strip-track{animation-play-state:paused}
+@media (hover:hover){.strip:hover .strip-track{animation-play-state:paused}}
+.paused .strip{overflow-x:auto;scrollbar-width:none}
+.paused .strip::-webkit-scrollbar{display:none}
+.paused .strip-track{animation:none}
+.strip-play{display:none;margin:var(--s-3) auto 0}
+.paused .strip-play{display:flex;width:max-content}
 .strip figure{margin:0;border-radius:20px;padding:var(--s-2);flex:none;line-height:0}
 .strip img{height:248px;width:auto;max-width:none;border-radius:10px;display:block}
-@keyframes strip{to{transform:translateX(-50%)}}
+@keyframes strip{to{transform:translateX(calc(-50% - var(--s-2) / 2))}}
 @media (max-width:600px){.strip img{height:168px}}
 
 /* ---------- specializing ---------- */
@@ -452,9 +457,8 @@ dialog.lb:not(.nat) .lb-inner img{max-height:88vh;width:auto;max-width:100%;marg
 .cs-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (min-width:700px){.cs-meta{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
-  .strip-track{animation:none}
-  .scrolly.is-scrub{height:auto}
+  :root:not(.motion) *,:root:not(.motion) *::before,:root:not(.motion) *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  :root:not(.motion) .strip-track{animation:none}
 }
 </style>
 
@@ -511,7 +515,7 @@ dialog.lb:not(.nat) .lb-inner img{max-height:88vh;width:auto;max-width:100%;marg
     </div>
   </section>
 
-  <div class="strip" aria-label="Screens from my projects">
+  <div class="strip" id="strip" role="group" aria-label="Screens from my projects">
     <div class="strip-track" id="stripTrack">
       <figure class="f-orange"><img src="assets/more-cover.webp" width="1000" height="750" alt="StoreFloor app screens" loading="lazy"></figure>
       <figure class="f-gray"><img src="assets/da-livechat.webp" width="854" height="543" alt="DeepAgent live chat" loading="lazy"></figure>
@@ -524,6 +528,7 @@ dialog.lb:not(.nat) .lb-inner img{max-height:88vh;width:auto;max-width:100%;marg
       <figure class="f-mint"><img src="assets/da-dashboard.webp" width="811" height="543" alt="DeepAgent dashboard" loading="lazy"></figure>
     </div>
   </div>
+  <button type="button" class="pill-btn ghost strip-play" id="stripPlay"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>Play animations</button>
 
   <section class="special" aria-labelledby="special-h">
     <div class="col">
@@ -1081,7 +1086,10 @@ dialog.lb:not(.nat) .lb-inner img{max-height:88vh;width:auto;max-width:100%;marg
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hasGsap = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
   const root = document.documentElement;
-  let motionOn = !reduce;
+  /* A saved choice wins. Without one, follow the device's reduced-motion setting. */
+  let saved = null;
+  try { saved = localStorage.getItem('na3-motion'); } catch (_) {}
+  let motionOn = saved === 'on' || (saved !== 'off' && !reduce);
   const motion = () => hasGsap && motionOn;
   const CASES = ['deepagent', 'store-floor', 'lab-workflow', 'appointment', 'healthplus'];
 
@@ -1093,30 +1101,43 @@ dialog.lb:not(.nat) .lb-inner img{max-height:88vh;width:auto;max-width:100%;marg
   syncTheme();
   themeBtn.addEventListener('click', () => { const n = curTheme() === 'dark' ? 'light' : 'dark'; root.dataset.theme = n; try { localStorage.setItem('na3-theme', n); } catch (_) {} syncTheme(); });
 
-  /* ---------- pause motion ---------- */
+  /* ---------- play / pause motion ---------- */
   const motionBtn = document.getElementById('motionBtn');
-  function setMotion(on) {
-    motionOn = on; root.classList.toggle('paused', !on);
-    motionBtn.setAttribute('aria-pressed', String(!on));
-    motionBtn.setAttribute('aria-label', on ? 'Pause motion' : 'Play motion');
-    if (lenis) on ? lenis.start() : lenis.stop();
-    try { localStorage.setItem('na3-motion', on ? 'on' : 'off'); } catch (_) {}
-  }
-  motionBtn.addEventListener('click', () => setMotion(!motionOn));
-
-  /* ---------- smooth scroll ---------- */
+  const strip = document.getElementById('strip'), track = document.getElementById('stripTrack');
+  const STRIP_SECONDS = 60;
   let lenis = null;
-  if (hasGsap && !reduce) {
-    gsap.registerPlugin(ScrollTrigger);
-    if (typeof window.Lenis === 'function') {
+  const raf = t => lenis && lenis.raf(t * 1000);
+  if (hasGsap) { gsap.registerPlugin(ScrollTrigger); gsap.ticker.add(raf); gsap.ticker.lagSmoothing(0); }
+  function syncMotion() {
+    root.classList.toggle('paused', !motionOn);
+    root.classList.toggle('motion', motionOn);
+    motionBtn.setAttribute('aria-label', motionOn ? 'Pause motion' : 'Play motion');
+    /* Destroy rather than stop: a stopped Lenis blocks the mouse wheel. */
+    if (!motionOn && lenis) { lenis.destroy(); lenis = null; }
+    if (motionOn && !lenis && hasGsap && typeof window.Lenis === 'function') {
       lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
       lenis.on('scroll', ScrollTrigger.update);
-      gsap.ticker.add(t => lenis.raf(t * 1000));
-      gsap.ticker.lagSmoothing(0);
     }
   }
-  try { if (localStorage.getItem('na3-motion') === 'off') setMotion(false); } catch (_) {}
-  if (reduce) { root.classList.add('paused'); motionBtn.setAttribute('aria-pressed', 'true'); motionBtn.setAttribute('aria-label', 'Play motion'); }
+  function setMotion(on) {
+    if (on === motionOn) return;
+    const loop = () => (track.scrollWidth + parseFloat(getComputedStyle(track).columnGap || 0)) / 2;
+    const at = on ? strip.scrollLeft : -new DOMMatrix(getComputedStyle(track).transform).m41;
+    const mark = document.elementFromPoint(innerWidth / 2, innerHeight / 2), before = mark && mark.getBoundingClientRect().top;
+    motionOn = on;
+    syncMotion();
+    /* Keep the strip where it was: the paused strip can be swiped by hand. */
+    if (on) { strip.scrollLeft = 0; if (loop()) track.style.animationDelay = `${-(at % loop()) / loop() * STRIP_SECONDS}s`; }
+    else strip.scrollLeft = at;
+    const v = document.querySelector('.view:not([hidden])');
+    if (on) choreograph(v, true); else if (ctx) { ctx.revert(); ctx = null; }
+    if (mark && mark.isConnected) window.scrollBy({ top: mark.getBoundingClientRect().top - before, behavior: 'instant' });
+    try { localStorage.setItem('na3-motion', on ? 'on' : 'off'); } catch (_) {}
+  }
+  motionBtn.removeAttribute('aria-pressed');
+  motionBtn.addEventListener('click', () => setMotion(!motionOn));
+  document.getElementById('stripPlay').addEventListener('click', () => { setMotion(true); motionBtn.focus({ preventScroll: true }); });
+  syncMotion();
   const scrollToY = (y, immediate) => (lenis && motionOn) ? lenis.scrollTo(y, { immediate: !!immediate, duration: 1.1 }) : window.scrollTo({ top: y, behavior: immediate || !motionOn ? 'auto' : 'smooth' });
   const scrollToEl = (el, immediate) => { if (!el) return; scrollToY(Math.max(0, el.getBoundingClientRect().top + window.scrollY - (el.id === 'home' ? 0 : 96)), immediate); };
 
@@ -1126,7 +1147,6 @@ dialog.lb:not(.nat) .lb-inner img{max-height:88vh;width:auto;max-width:100%;marg
   tick(); setInterval(tick, 15000);
 
   /* ---------- strip: duplicate for a seamless loop ---------- */
-  const track = document.getElementById('stripTrack');
   [...track.children].forEach(n => { const c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelector('img').alt = ''; track.appendChild(c); });
 
   /* ---------- explore more ---------- */
@@ -1140,11 +1160,12 @@ dialog.lb:not(.nat) .lb-inner img{max-height:88vh;width:auto;max-width:100%;marg
 
   /* ---------- reveals ---------- */
   let ctx = null;
-  function choreograph(view) {
-    if (!hasGsap || reduce) return;
-    if (ctx) ctx.revert();
+  function choreograph(view, belowOnly) {
+    if (ctx) { ctx.revert(); ctx = null; }
+    if (!motion()) return;
     ctx = gsap.context(() => {
       view.querySelectorAll('[data-reveal], .cs-sec .cs-body > *, .cs-sec > .lbl').forEach(el => {
+        if (belowOnly && el.getBoundingClientRect().top < innerHeight) return;
         gsap.from(el, { y: 32, opacity: .12, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
       });
       const scrolly = view.querySelector('#scrolly');
@@ -1163,7 +1184,7 @@ dialog.lb:not(.nat) .lb-inner img{max-height:88vh;width:auto;max-width:100%;marg
     view.querySelectorAll('img').forEach(img => { if (!img.complete) img.addEventListener('load', () => ScrollTrigger.refresh(), { once: true }); });
     requestAnimationFrame(() => ScrollTrigger.refresh());
   }
-  if (hasGsap && !reduce) {
+  if (motion()) {
     gsap.from('.hero h1, .hero .intro, .hero .avail', { y: 24, opacity: 0, duration: 1, stagger: .1, ease: 'power3.out', delay: .1 });
     gsap.from('.quote', { scale: .4, opacity: 0, duration: .8, stagger: .15, ease: 'back.out(2.5)', delay: .3 });
     gsap.from('.badge, .nav', { y: -16, opacity: 0, duration: .7, stagger: .08, ease: 'power3.out' });
@@ -1208,7 +1229,7 @@ dialog.lb:not(.nat) .lb-inner img{max-height:88vh;width:auto;max-width:100%;marg
     if (current === name) return false;
     views.forEach(v => { v.hidden = v.dataset.view !== name; });
     const v = views.find(v => v.dataset.view === name);
-    if (!first && !reduce) { v.classList.remove('enter'); void v.offsetWidth; v.classList.add('enter'); }
+    if (!first && motionOn) { v.classList.remove('enter'); void v.offsetWidth; v.classList.add('enter'); }
     document.title = NAMES[name]; current = name;
     if (name !== 'home') setNav(CASES.includes(name) ? 'work' : 'about');
     choreograph(v);
@@ -1266,7 +1287,7 @@ dialog.lb:not(.nat) .lb-inner img{max-height:88vh;width:auto;max-width:100%;marg
     try { navigator.clipboard.writeText('stevenaveen16@gmail.com').then(done, fail); } catch (_) { fail(); }
   });
 
-  addEventListener('visibilitychange', () => { if (!lenis) return; (document.hidden || !motionOn) ? lenis.stop() : lenis.start(); });
+  addEventListener('visibilitychange', () => { if (!lenis) return; document.hidden ? lenis.stop() : lenis.start(); });
 })();
 </script>
 
